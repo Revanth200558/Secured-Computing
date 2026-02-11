@@ -1,0 +1,86 @@
+{
+  "questions": [
+    {
+      "question": "What is the primary purpose of a rootkit?",
+      "options": [
+        "To improve system performance",
+        "To hide malicious activities and maintain persistent access",
+        "To backup important files",
+        "To update system drivers"
+      ],
+      "correct_answer": "To hide malicious activities and maintain persistent access",
+      "hint": "Think about what makes rootkits particularly dangerous - their ability to remain hidden while maintaining access to the system.",
+      "explanation": "Rootkits are specifically designed to hide their presence and maintain persistent, unauthorized access to a computer system while avoiding detection by security software."
+    },
+    {
+      "question": "Which operating system is GMER designed to scan?",
+      "options": [
+        "Linux only",
+        "macOS only", 
+        "Windows only",
+        "All operating systems"
+      ],
+      "correct_answer": "Windows only",
+      "hint": "GMER is a Windows-specific anti-malware tool, while rkhunter is designed for Unix-like systems.",
+      "explanation": "GMER is specifically designed for Windows operating systems and provides comprehensive rootkit detection and removal capabilities for Windows environments."
+    },
+    {
+      "question": "What does the 'rkhunter --check' command do?",
+      "options": [
+        "Updates the malware signature database",
+        "Performs a comprehensive system scan for rootkits",
+        "Displays the current version of rkhunter",
+        "Checks for software updates"
+      ],
+      "correct_answer": "Performs a comprehensive system scan for rootkits",
+      "hint": "The '--check' flag is the main scanning command in rkhunter.",
+      "explanation": "The 'rkhunter --check' command initiates a comprehensive system scan that looks for rootkits, backdoors, and other security threats on Unix-like systems."
+    },
+    {
+      "question": "What is the primary purpose of SHA-1 hashes in rootkit detection?",
+      "options": [
+        "To encrypt sensitive files",
+        "To verify file integrity and detect unauthorized modifications",
+        "To improve file compression",
+        "To speed up file transfers"
+      ],
+      "correct_answer": "To verify file integrity and detect unauthorized modifications",
+      "hint": "Hash functions create unique fingerprints for files. If a file is modified, its hash will change.",
+      "explanation": "SHA-1 hashes create unique fingerprints for files. By comparing current file hashes with known good hashes, security tools can detect if system files have been modified by malware."
+    },
+    {
+      "question": "What is the recommended first step after detecting a rootkit on a system?",
+      "options": [
+        "Immediately delete all suspicious files",
+        "Restart the computer",
+        "Disconnect from the network and boot from external media",
+        "Update all software"
+      ],
+      "correct_answer": "Disconnect from the network and boot from external media",
+      "hint": "Think about containment and using tools that operate outside the potentially compromised system.",
+      "explanation": "The first step should be to isolate the infected system by disconnecting from the network, then boot from external antivirus rescue media to ensure the scanning tools are not compromised by the rootkit."
+    }
+  ],
+  "quiz_metadata": {
+    "title": "CyberGuard Lab - Rootkit Hunter Assessment",
+    "description": "Test your knowledge of rootkit detection and removal using rkhunter and GMER tools",
+    "time_limit_minutes": 10,
+    "passing_score_percentage": 60,
+    "total_questions": 5,
+    "difficulty_level": "Intermediate",
+    "topics_covered": [
+      "Rootkit fundamentals",
+      "rkhunter usage",
+      "GMER functionality", 
+      "File integrity verification",
+      "Incident response procedures"
+    ],
+    "learning_objectives": [
+      "Understand the purpose and behavior of rootkits",
+      "Know how to use rkhunter for Linux system scanning",
+      "Understand GMER capabilities for Windows environments",
+      "Explain the role of hash functions in security",
+      "Describe proper incident response procedures"
+    ]
+  }
+}

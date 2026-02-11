@@ -1,0 +1,452 @@
+{% extends "base.html" %}
+
+{% block title %}Progress Dashboard - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="fas fa-chart-bar me-3 text-info"></i>
+                    Your Learning Progress
+                </h1>
+                <p class="lead text-muted">Track your cybersecurity education journey</p>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="progress-overview-card">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white text-center">
+                                <h4 class="mb-0">
+                                    <i class="fas fa-graduation-cap me-2"></i>
+                                    Overall Progress
+                                </h4>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-4">
+                                        <div class="progress-circle" data-percentage="{{ ((user_stats.experiments_completed or 0) / 5 * 100)|round }}">
+                                            <svg class="progress-ring" width="120" height="120">
+                                                <circle class="progress-ring-circle" stroke="currentColor" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                            </svg>
+                                            <div class="progress-text">
+                                                <span class="percentage">{{ ((user_stats.experiments_completed or 0) / 5 * 100)|round }}%</span>
+                                                <span class="label">Experiments</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="progress-circle" data-percentage="{{ (user_stats.simulations_run or 0) * 20 if (user_stats.simulations_run or 0) <= 5 else 100 }}">
+                                            <svg class="progress-ring" width="120" height="120">
+                                                <circle class="progress-ring-circle" stroke="currentColor" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                            </svg>
+                                            <div class="progress-text">
+                                                <span class="percentage">{{ (user_stats.simulations_run or 0) * 20 if (user_stats.simulations_run or 0) <= 5 else 100 }}%</span>
+                                                <span class="label">Simulations</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="progress-circle" data-percentage="{{ (user_stats.quizzes_taken or 0) * 33 if (user_stats.quizzes_taken or 0) <= 3 else 100 }}">
+                                            <svg class="progress-ring" width="120" height="120">
+                                                <circle class="progress-ring-circle" stroke="currentColor" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                            </svg>
+                                            <div class="progress-text">
+                                                <span class="percentage">{{ (user_stats.quizzes_taken or 0) * 33 if (user_stats.quizzes_taken or 0) <= 3 else 100 }}%</span>
+                                                <span class="label">Quizzes</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Progress -->
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="progress-detail-card">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-flask me-2 text-info"></i>
+                                    Learning Modules
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="module-list">
+                                    <div class="module-item {% if (user_stats.experiments_completed or 0) >= 1 %}completed{% endif %}">
+                                        <div class="module-icon">
+                                            <i class="fas fa-virus"></i>
+                                        </div>
+                                        <div class="module-content">
+                                            <h6>Understanding Rootkits</h6>
+                                            <p class="small text-muted">Learn about malware fundamentals</p>
+                                        </div>
+                                        <div class="module-status">
+                                            {% if (user_stats.experiments_completed or 0) >= 1 %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            {% else %}
+                                            <i class="fas fa-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="module-item {% if (user_stats.experiments_completed or 0) >= 2 %}completed{% endif %}">
+                                        <div class="module-icon">
+                                            <i class="fab fa-linux"></i>
+                                        </div>
+                                        <div class="module-content">
+                                            <h6>rkhunter for Linux</h6>
+                                            <p class="small text-muted">Master Linux security scanning</p>
+                                        </div>
+                                        <div class="module-status">
+                                            {% if (user_stats.experiments_completed or 0) >= 2 %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            {% else %}
+                                            <i class="fas fa-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="module-item {% if (user_stats.experiments_completed or 0) >= 3 %}completed{% endif %}">
+                                        <div class="module-icon">
+                                            <i class="fab fa-windows"></i>
+                                        </div>
+                                        <div class="module-content">
+                                            <h6>GMER for Windows</h6>
+                                            <p class="small text-muted">Windows rootkit detection</p>
+                                        </div>
+                                        <div class="module-status">
+                                            {% if (user_stats.experiments_completed or 0) >= 3 %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            {% else %}
+                                            <i class="fas fa-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="module-item {% if (user_stats.experiments_completed or 0) >= 4 %}completed{% endif %}">
+                                        <div class="module-icon">
+                                            <i class="fas fa-search"></i>
+                                        </div>
+                                        <div class="module-content">
+                                            <h6>Reading Results</h6>
+                                            <p class="small text-muted">Interpret scan outputs</p>
+                                        </div>
+                                        <div class="module-status">
+                                            {% if (user_stats.experiments_completed or 0) >= 4 %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            {% else %}
+                                            <i class="fas fa-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="module-item {% if (user_stats.experiments_completed or 0) >= 5 %}completed{% endif %}">
+                                        <div class="module-icon">
+                                            <i class="fas fa-cogs"></i>
+                                        </div>
+                                        <div class="module-content">
+                                            <h6>Advanced Concepts</h6>
+                                            <p class="small text-muted">Hashes and kernel modules</p>
+                                        </div>
+                                        <div class="module-status">
+                                            {% if (user_stats.experiments_completed or 0) >= 5 %}
+                                            <i class="fas fa-check-circle text-success"></i>
+                                            {% else %}
+                                            <i class="fas fa-circle text-muted"></i>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="stats-card">
+                        <div class="card h-100">
+                            <div class="card-header">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-line me-2 text-success"></i>
+                                    Learning Statistics
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="stat-item">
+                                    <div class="stat-label">
+                                        <i class="fas fa-trophy text-warning"></i>
+                                        Achievements Earned
+                                    </div>
+                                    <div class="stat-value">{{ (user_stats.achievements or [])|length }}</div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-label">
+                                        <i class="fas fa-fire text-danger"></i>
+                                        Current Streak
+                                    </div>
+                                    <div class="stat-value">{{ user_stats.current_streak or 0 }} days</div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-label">
+                                        <i class="fas fa-clock text-info"></i>
+                                        Last Activity
+                                    </div>
+                                    <div class="stat-value">Today</div>
+                                </div>
+                                
+                                <div class="stat-item">
+                                    <div class="stat-label">
+                                        <i class="fas fa-star text-primary"></i>
+                                        Total Score
+                                    </div>
+                                    <div class="stat-value">{{ user_stats.total_score or 0 }} points</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="next-steps-card">
+                        <div class="card">
+                            <div class="card-header bg-gradient text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-arrow-right me-2"></i>
+                                    Recommended Next Steps
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    {% if (user_stats.experiments_completed or 0) < 5 %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="next-step-item">
+                                            <div class="step-icon text-primary">
+                                                <i class="fas fa-book"></i>
+                                            </div>
+                                            <h6>Continue Learning</h6>
+                                            <p class="small">Complete the experiment modules to build your foundation.</p>
+                                            <a href="{{ url_for('experiment') }}" class="btn btn-sm btn-primary">
+                                                <i class="fas fa-play me-1"></i>Continue
+                                            </a>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if (user_stats.simulations_run or 0) < 3 %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="next-step-item">
+                                            <div class="step-icon text-info">
+                                                <i class="fas fa-terminal"></i>
+                                            </div>
+                                            <h6>Practice More</h6>
+                                            <p class="small">Run more simulations to gain hands-on experience.</p>
+                                            <a href="{{ url_for('simulation') }}" class="btn btn-sm btn-info">
+                                                <i class="fas fa-play me-1"></i>Simulate
+                                            </a>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                    
+                                    {% if (user_stats.quizzes_taken or 0) < 1 %}
+                                    <div class="col-md-4 mb-3">
+                                        <div class="next-step-item">
+                                            <div class="step-icon text-warning">
+                                                <i class="fas fa-question-circle"></i>
+                                            </div>
+                                            <h6>Test Knowledge</h6>
+                                            <p class="small">Take the quiz to assess your understanding.</p>
+                                            <a href="{{ url_for('quiz') }}" class="btn btn-sm btn-warning">
+                                                <i class="fas fa-play me-1"></i>Take Quiz
+                                            </a>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.progress-circle {
+    position: relative;
+    display: inline-block;
+    margin: 20px;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    transition: stroke-dasharray 0.35s;
+    color: #007bff;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.progress-text .percentage {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.progress-text .label {
+    display: block;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.module-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.module-item:last-child {
+    border-bottom: none;
+}
+
+.module-item.completed {
+    background-color: #f8fff9;
+}
+
+.module-item:hover {
+    background-color: #f8f9fa;
+}
+
+.module-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    color: #6c757d;
+}
+
+.module-item.completed .module-icon {
+    background: #d4edda;
+    color: #28a745;
+}
+
+.module-content {
+    flex: 1;
+}
+
+.module-content h6 {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+}
+
+.module-status {
+    font-size: 1.5rem;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-bottom: none;
+}
+
+.stat-label {
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.next-step-item {
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.next-step-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.step-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.next-step-item h6 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.next-step-item p {
+    color: #6c757d;
+    margin-bottom: 15px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate progress circles
+    const circles = document.querySelectorAll('.progress-circle');
+    circles.forEach(circle => {
+        const percentage = parseInt(circle.getAttribute('data-percentage'));
+        const circumference = 2 * Math.PI * 52;
+        const offset = circumference - (percentage / 100) * circumference;
+        
+        const circleElement = circle.querySelector('.progress-ring-circle');
+        circleElement.style.strokeDasharray = circumference;
+        circleElement.style.strokeDashoffset = circumference;
+        
+        setTimeout(() => {
+            circleElement.style.strokeDashoffset = offset;
+        }, 500);
+    });
+});
+</script>
+{% endblock %}

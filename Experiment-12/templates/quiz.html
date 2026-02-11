@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="quiz-header text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="fas fa-question-circle me-3"></i>Knowledge Assessment
+                </h1>
+                <p class="lead text-muted">Test your understanding of rootkit detection and removal</p>
+                <div class="quiz-progress">
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" id="quiz-progress-bar" style="width: 0%"></div>
+                    </div>
+                    <small class="text-muted mt-2 d-block">Question <span id="current-question">1</span> of {{ questions|length }}</small>
+                </div>
+            </div>
+
+            {% if questions %}
+            <form method="POST" action="{{ url_for('quiz_submit') }}" id="quiz-form">
+                {% for question in questions %}
+                <div class="question-card mb-4" data-question="{{ loop.index0 }}" {% if loop.index0 > 0 %}style="display: none;"{% endif %}>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <span class="badge bg-primary me-2">{{ loop.index }}</span>
+                                {{ question.question }}
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="options-list">
+                                {% for option in question.options %}
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="radio" 
+                                           name="question_{{ loop.index0 }}" 
+                                           id="q{{ loop.index0 }}_option{{ loop.index }}" 
+                                           value="{{ option }}"
+                                           onchange="updateProgress()">
+                                    <label class="form-check-label" for="q{{ loop.index0 }}_option{{ loop.index }}">
+                                        {{ option }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            
+                            {% if question.hint %}
+                            <div class="hint-box mt-3">
+                                <button type="button" class="btn btn-outline-info btn-sm" onclick="toggleHint({{ loop.index0 }})">
+                                    <i class="fas fa-lightbulb me-1"></i>Show Hint
+                                </button>
+                                <div class="hint-content mt-2" id="hint-{{ loop.index0 }}" style="display: none;">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        {{ question.hint }}
+                                    </div>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+
+                <!-- Navigation -->
+                <div class="quiz-navigation">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <button type="button" class="btn btn-outline-secondary" id="prev-btn" onclick="previousQuestion()" style="display: none;">
+                            <i class="fas fa-chevron-left me-2"></i>Previous
+                        </button>
+                        
+                        <div class="question-indicators">
+                            {% for question in questions %}
+                            <span class="question-indicator" data-question="{{ loop.index0 }}">{{ loop.index }}</span>
+                            {% endfor %}
+                        </div>
+                        
+                        <button type="button" class="btn btn-primary" id="next-btn" onclick="nextQuestion()">
+                            Next<i class="fas fa-chevron-right ms-2"></i>
+                        </button>
+                        
+                        <button type="submit" class="btn btn-success" id="submit-btn" style="display: none;">
+                            <i class="fas fa-check me-2"></i>Submit Quiz
+                        </button>
+                    </div>
+                </div>
+            </form>
+            
+            {% else %}
+            <div class="alert alert-warning text-center">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                <strong>No questions available.</strong> Please check back later.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Quiz Timer -->
+    <div class="quiz-timer-container">
+        <div class="quiz-timer">
+            <i class="fas fa-clock me-2"></i>
+            <span id="timer">10:00</span>
+        </div>
+    </div>
+</div>
+
+<!-- Quiz Instructions Modal -->
+<div class="modal fade" id="instructionsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-info-circle me-2"></i>Quiz Instructions
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <ul>
+                    <li>You have <strong>10 minutes</strong> to complete the quiz</li>
+                    <li>There are <strong>{{ questions|length }} questions</strong> in total</li>
+                    <li>Each question has only <strong>one correct answer</strong></li>
+                    <li>You can navigate between questions using the Previous/Next buttons</li>
+                    <li>Use hints if you need help understanding a question</li>
+                    <li>Your progress is automatically saved</li>
+                </ul>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-trophy me-2"></i>
+                    <strong>Scoring:</strong> You need at least 60% to pass the assessment.
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                    Start Quiz
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/quiz.js') }}"></script>
+<script>
+    // Show instructions modal on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        var instructionsModal = new bootstrap.Modal(document.getElementById('instructionsModal'));
+        instructionsModal.show();
+    });
+</script>
+{% endblock %}

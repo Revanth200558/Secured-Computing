@@ -1,0 +1,546 @@
+{% extends "base.html" %}
+
+{% block title %}Learning Path - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary">
+                    <i class="fas fa-route me-3 rainbow-text"></i>
+                    Personalized Learning Path
+                </h1>
+                <p class="lead">Your customized journey to cybersecurity mastery</p>
+            </div>
+
+            <!-- Progress Overview -->
+            <div class="row mb-5">
+                <div class="col-md-6 mx-auto">
+                    <div class="overall-progress-card">
+                        <div class="card border-primary">
+                            <div class="card-header bg-primary text-white text-center">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-trophy me-2"></i>
+                                    Overall Progress
+                                </h5>
+                            </div>
+                            <div class="card-body text-center">
+                                <div class="circular-progress" data-percentage="65">
+                                    <svg class="progress-ring" width="120" height="120">
+                                        <circle class="progress-ring-circle" stroke="currentColor" stroke-width="8" fill="transparent" r="52" cx="60" cy="60"/>
+                                    </svg>
+                                    <div class="progress-text">
+                                        <span class="percentage">65%</span>
+                                        <span class="label">Complete</span>
+                                    </div>
+                                </div>
+                                <p class="mt-3 mb-0">You're making great progress!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Paths -->
+            {% for path in paths %}
+            <div class="learning-path-section mb-5">
+                <div class="path-header">
+                    <h3 class="path-title">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        {{ path.name }}
+                    </h3>
+                    <div class="path-progress">
+                        <div class="progress">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ path.progress }}%" aria-valuenow="{{ path.progress }}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <small class="text-muted">{{ path.progress|round }}% Complete</small>
+                    </div>
+                </div>
+
+                <div class="modules-container">
+                    <div class="row">
+                        {% for module in path.modules %}
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="module-card {% if module.completed %}completed{% else %}pending{% endif %}">
+                                <div class="module-status">
+                                    {% if module.completed %}
+                                    <i class="fas fa-check-circle text-success"></i>
+                                    {% else %}
+                                    <i class="fas fa-clock text-warning"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="module-content">
+                                    <h6 class="module-title">{{ module.name }}</h6>
+                                    <div class="module-meta">
+                                        <span class="time-estimate">
+                                            <i class="fas fa-clock me-1"></i>
+                                            {{ module.time }}
+                                        </span>
+                                    </div>
+                                    {% if module.completed %}
+                                    <button class="btn btn-outline-success btn-sm mt-2" disabled>
+                                        <i class="fas fa-check me-1"></i>Completed
+                                    </button>
+                                    {% else %}
+                                    <button class="btn btn-primary btn-sm mt-2" onclick="startModule('{{ module.name.lower().replace(' ', '-') }}')">
+                                        <i class="fas fa-play me-1"></i>Start
+                                    </button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <!-- Skill Assessment -->
+            <div class="row mt-5">
+                <div class="col-lg-8">
+                    <div class="skill-assessment-card">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-chart-bar me-2"></i>
+                                    Skill Assessment
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="skills-grid">
+                                    <div class="skill-item">
+                                        <div class="skill-info">
+                                            <span class="skill-name">Linux Security</span>
+                                            <span class="skill-level">Intermediate</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 70%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="skill-item">
+                                        <div class="skill-info">
+                                            <span class="skill-name">Windows Security</span>
+                                            <span class="skill-level">Beginner</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="skill-item">
+                                        <div class="skill-info">
+                                            <span class="skill-name">Malware Analysis</span>
+                                            <span class="skill-level">Advanced</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="skill-item">
+                                        <div class="skill-info">
+                                            <span class="skill-name">Network Security</span>
+                                            <span class="skill-level">Beginner</span>
+                                        </div>
+                                        <div class="skill-bar">
+                                            <div class="skill-progress" style="width: 30%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Recommendations -->
+                    <div class="recommendations-card">
+                        <div class="card">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    Recommended Next
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="recommendation-item">
+                                    <div class="rec-icon">
+                                        <i class="fas fa-book text-primary"></i>
+                                    </div>
+                                    <div class="rec-content">
+                                        <h6>Study Network Fundamentals</h6>
+                                        <p class="small">Strengthen your networking knowledge before advanced security topics.</p>
+                                        <button class="btn btn-outline-primary btn-sm">
+                                            <i class="fas fa-external-link-alt me-1"></i>Learn More
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item">
+                                    <div class="rec-icon">
+                                        <i class="fas fa-gamepad text-success"></i>
+                                    </div>
+                                    <div class="rec-content">
+                                        <h6>Practice with Mini-Games</h6>
+                                        <p class="small">Reinforce learning through interactive cybersecurity games.</p>
+                                        <a href="{{ url_for('mini_games') }}" class="btn btn-outline-success btn-sm">
+                                            <i class="fas fa-play me-1"></i>Play Now
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="recommendation-item">
+                                    <div class="rec-icon">
+                                        <i class="fas fa-users text-warning"></i>
+                                    </div>
+                                    <div class="rec-content">
+                                        <h6>Join Study Group</h6>
+                                        <p class="small">Connect with other learners at your skill level.</p>
+                                        <a href="{{ url_for('study_groups') }}" class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-users me-1"></i>Find Group
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Learning Streak -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-fire me-2"></i>
+                                Learning Streak
+                            </h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <div class="streak-counter">
+                                <span class="streak-number">7</span>
+                                <span class="streak-label">Days</span>
+                            </div>
+                            <p class="small mb-3">Keep it up! You're on fire!</p>
+                            <div class="streak-calendar">
+                                <div class="day completed">M</div>
+                                <div class="day completed">T</div>
+                                <div class="day completed">W</div>
+                                <div class="day completed">T</div>
+                                <div class="day completed">F</div>
+                                <div class="day completed">S</div>
+                                <div class="day today">S</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-5">
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('experiment') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-book me-2"></i>Continue Learning
+                    </a>
+                    <a href="{{ url_for('virtual_lab') }}" class="btn btn-outline-info btn-lg">
+                        <i class="fas fa-cube me-2"></i>Virtual Lab
+                    </a>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-outline-warning btn-lg">
+                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.overall-progress-card {
+    animation: pulse-glow 2s infinite;
+}
+
+.circular-progress {
+    position: relative;
+    display: inline-block;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.progress-ring-circle {
+    transition: stroke-dasharray 0.35s;
+    color: #007bff;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.progress-text .percentage {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.progress-text .label {
+    display: block;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+
+.learning-path-section {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.path-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #f8f9fa;
+}
+
+.path-title {
+    color: #2c3e50;
+    margin: 0;
+}
+
+.path-progress {
+    min-width: 200px;
+}
+
+.path-progress .progress {
+    height: 8px;
+    margin-bottom: 5px;
+}
+
+.module-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.module-card.completed {
+    border-color: #28a745;
+    background: linear-gradient(135deg, #f8fff9, #ffffff);
+}
+
+.module-card.pending {
+    border-color: #ffc107;
+}
+
+.module-status {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.5rem;
+}
+
+.module-content {
+    padding-right: 30px;
+}
+
+.module-title {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.module-meta {
+    margin-bottom: 15px;
+}
+
+.time-estimate {
+    background: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill-name {
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.skill-level {
+    font-size: 0.8rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+.skill-bar {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745, #20c997);
+    border-radius: 4px;
+    transition: width 1s ease;
+}
+
+.recommendation-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.recommendation-item:last-child {
+    border-bottom: none;
+}
+
+.rec-icon {
+    font-size: 1.5rem;
+    margin-top: 5px;
+}
+
+.rec-content h6 {
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.streak-counter {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.streak-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: bold;
+    color: #28a745;
+    line-height: 1;
+}
+
+.streak-label {
+    display: block;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.streak-calendar {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.day {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+.day.completed {
+    background: #28a745;
+    color: white;
+}
+
+.day.today {
+    background: #007bff;
+    color: white;
+    animation: pulse 2s infinite;
+}
+</style>
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate circular progress
+    const circularProgress = document.querySelector('.circular-progress');
+    if (circularProgress) {
+        const percentage = parseInt(circularProgress.getAttribute('data-percentage'));
+        const circumference = 2 * Math.PI * 52;
+        const offset = circumference - (percentage / 100) * circumference;
+        
+        const circle = circularProgress.querySelector('.progress-ring-circle');
+        circle.style.strokeDasharray = circumference;
+        circle.style.strokeDashoffset = circumference;
+        
+        setTimeout(() => {
+            circle.style.strokeDashoffset = offset;
+        }, 500);
+    }
+    
+    // Animate skill bars
+    const skillBars = document.querySelectorAll('.skill-progress');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const width = entry.target.style.width;
+                entry.target.style.width = '0%';
+                setTimeout(() => {
+                    entry.target.style.width = width;
+                }, 200);
+            }
+        });
+    });
+    
+    skillBars.forEach(bar => observer.observe(bar));
+});
+
+function startModule(moduleName) {
+    // In a real app, this would navigate to the specific module
+    alert(`Starting module: ${moduleName.replace('-', ' ')}`);
+    
+    // Simulate module completion
+    setTimeout(() => {
+        if (window.showAchievement) {
+            window.showAchievement('Module Started', 'You began a new learning module!', '📚');
+        }
+    }, 500);
+}
+</script>
+{% endblock %}
+{% endblock %}

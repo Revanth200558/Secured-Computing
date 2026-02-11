@@ -1,0 +1,308 @@
+{% extends "base.html" %}
+
+{% block title %}Results - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <!-- Results Header -->
+            <div class="text-center mb-5">
+                <div class="result-icon mb-4">
+                    {% if percentage >= 80 %}
+                    <i class="fas fa-trophy text-warning" style="font-size: 4rem;"></i>
+                    {% elif percentage >= 60 %}
+                    <i class="fas fa-medal text-primary" style="font-size: 4rem;"></i>
+                    {% else %}
+                    <i class="fas fa-graduation-cap text-secondary" style="font-size: 4rem;"></i>
+                    {% endif %}
+                </div>
+                
+                <h1 class="display-4 fw-bold text-primary mb-3">Quiz Complete!</h1>
+                <p class="lead text-muted">Here are your results for the Rootkit Hunter Virtual Lab assessment</p>
+            </div>
+
+            <!-- Score Card -->
+            <div class="card score-card mb-4">
+                <div class="card-body text-center py-5">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="score-metric">
+                                <h2 class="display-3 fw-bold text-{{ badge_class }} mb-0">{{ score }}</h2>
+                                <p class="text-muted">out of {{ total }}</p>
+                                <small class="text-uppercase fw-bold">Correct Answers</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="score-metric">
+                                <h2 class="display-3 fw-bold text-{{ badge_class }} mb-0">{{ percentage }}%</h2>
+                                <p class="text-muted">accuracy</p>
+                                <small class="text-uppercase fw-bold">Score Percentage</small>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="score-metric">
+                                <h2 class="display-4 fw-bold text-{{ badge_class }} mb-0">
+                                    <span class="badge bg-{{ badge_class }}">{{ performance }}</span>
+                                </h2>
+                                <p class="text-muted mt-3">performance level</p>
+                                <small class="text-uppercase fw-bold">Overall Rating</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Analysis -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-bar me-2"></i>Performance Analysis
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-{{ badge_class }}" style="width: {{ percentage }}%">
+                            {{ percentage }}%
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-bullseye me-2 text-success"></i>Strengths</h6>
+                            <ul class="strengths-list">
+                                {% if percentage >= 80 %}
+                                <li>Excellent understanding of rootkit fundamentals</li>
+                                <li>Strong knowledge of detection tools</li>
+                                <li>Good grasp of security concepts</li>
+                                {% elif percentage >= 60 %}
+                                <li>Good basic understanding</li>
+                                <li>Adequate tool knowledge</li>
+                                {% else %}
+                                <li>Foundational concepts identified</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-target me-2 text-warning"></i>Areas for Improvement</h6>
+                            <ul class="improvement-list">
+                                {% if percentage < 80 %}
+                                <li>Review rootkit types and characteristics</li>
+                                <li>Practice with detection tools more</li>
+                                {% endif %}
+                                {% if percentage < 60 %}
+                                <li>Study command-line operations</li>
+                                <li>Understand hash verification concepts</li>
+                                {% endif %}
+                                {% if percentage < 40 %}
+                                <li>Revisit fundamental security concepts</li>
+                                <li>Complete the experiment section again</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Recommendations -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-lightbulb me-2"></i>Next Steps & Recommendations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if percentage >= 80 %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-star me-2"></i>
+                        <strong>Outstanding performance!</strong> You've demonstrated excellent mastery of rootkit detection concepts.
+                    </div>
+                    <h6>Recommended Next Steps:</h6>
+                    <ul>
+                        <li>Explore advanced malware analysis techniques</li>
+                        <li>Study memory forensics and kernel-level analysis</li>
+                        <li>Practice with real-world incident response scenarios</li>
+                        <li>Consider advanced cybersecurity certifications</li>
+                    </ul>
+                    {% elif percentage >= 60 %}
+                    <div class="alert alert-primary">
+                        <i class="fas fa-thumbs-up me-2"></i>
+                        <strong>Good work!</strong> You have a solid foundation but there's room for improvement.
+                    </div>
+                    <h6>Recommended Next Steps:</h6>
+                    <ul>
+                        <li>Review the experiment sections you found challenging</li>
+                        <li>Practice more with the simulation tools</li>
+                        <li>Study additional rootkit case studies</li>
+                        <li>Retake the quiz to improve your score</li>
+                    </ul>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Keep learning!</strong> Consider reviewing the fundamental concepts before proceeding.
+                    </div>
+                    <h6>Recommended Next Steps:</h6>
+                    <ul>
+                        <li>Restart the experiment from Step 1</li>
+                        <li>Take notes while reading each section</li>
+                        <li>Spend more time with the simulation tools</li>
+                        <li>Ask for help from instructors if needed</li>
+                    </ul>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Certificate Section -->
+            {% if percentage >= 60 %}
+            <div class="card certificate-card mb-4">
+                <div class="card-body text-center py-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-certificate me-2"></i>Completion Certificate
+                    </h5>
+                    <p class="text-muted mb-4">
+                        You have successfully completed the CyberGuard Lab - Rootkit Hunter Virtual Lab with a passing score.
+                    </p>
+                    <button class="btn btn-primary" onclick="generateCertificate()">
+                        <i class="fas fa-download me-2"></i>Download Certificate
+                    </button>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('experiment') }}" class="btn btn-outline-primary">
+                        <i class="fas fa-book me-2"></i>Review Material
+                    </a>
+                    <a href="{{ url_for('simulation') }}" class="btn btn-outline-info">
+                        <i class="fas fa-terminal me-2"></i>Practice More
+                    </a>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-outline-warning">
+                        <i class="fas fa-redo me-2"></i>Retake Quiz
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn btn-success">
+                        <i class="fas fa-home me-2"></i>Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Certificate Modal -->
+<div class="modal fade" id="certificateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-certificate me-2"></i>Completion Certificate
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="certificate-content" class="certificate">
+                    <div class="certificate-border">
+                        <div class="certificate-header text-center">
+                            <h2 class="text-primary fw-bold">CERTIFICATE OF COMPLETION</h2>
+                            <hr class="certificate-line">
+                        </div>
+                        
+                        <div class="certificate-body text-center">
+                            <p class="lead">This is to certify that</p>
+                            <h3 class="student-name text-primary fw-bold mb-4">Student</h3>
+                            <p>has successfully completed the</p>
+                            <h4 class="course-title text-dark fw-bold">CyberGuard Lab - Rootkit Hunter Virtual Lab</h4>
+                            <p class="mt-3">with a score of <strong>{{ percentage }}%</strong></p>
+                            <p class="completion-date">Completed on <strong>{{ moment().format('MMMM DD, YYYY') }}</strong></p>
+                        </div>
+                        
+                        <div class="certificate-footer mt-4">
+                            <div class="row">
+                                <div class="col-6 text-center">
+                                    <hr style="width: 60%; margin: 0 auto;">
+                                    <small class="text-muted">CyberGuard Lab</small>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <hr style="width: 60%; margin: 0 auto;">
+                                    <small class="text-muted">Date</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" onclick="printCertificate()">
+                    <i class="fas fa-print me-2"></i>Print Certificate
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function generateCertificate() {
+    var certificateModal = new bootstrap.Modal(document.getElementById('certificateModal'));
+    certificateModal.show();
+}
+
+function printCertificate() {
+    var printContent = document.getElementById('certificate-content').innerHTML;
+    var originalContent = document.body.innerHTML;
+    
+    document.body.innerHTML = printContent;
+    window.print();
+    document.body.innerHTML = originalContent;
+    location.reload();
+}
+
+// Add some celebration animation for high scores
+document.addEventListener('DOMContentLoaded', function() {
+    const percentage = {{ percentage }};
+    if (percentage >= 80) {
+        // Add confetti effect for excellent scores
+        setTimeout(() => {
+            createConfetti();
+        }, 500);
+    }
+});
+
+function createConfetti() {
+    // Simple confetti animation
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.cssText = `
+            position: fixed;
+            top: -10px;
+            left: ${Math.random() * 100}vw;
+            width: 10px;
+            height: 10px;
+            background: ${['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#f0932b'][Math.floor(Math.random() * 5)]};
+            z-index: 9999;
+            animation: confetti-fall ${Math.random() * 3 + 2}s linear forwards;
+        `;
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => {
+            confetti.remove();
+        }, 5000);
+    }
+}
+
+// Add confetti animation CSS
+const confettiStyle = document.createElement('style');
+confettiStyle.textContent = `
+    @keyframes confetti-fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+        }
+    }
+`;
+document.head.appendChild(confettiStyle);
+</script>
+{% endblock %}

@@ -1,0 +1,620 @@
+{% extends "base.html" %}
+
+{% block title %}Cyber Terminal Game - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-5 fw-bold text-primary">
+                    <i class="fas fa-terminal me-3 rainbow-text"></i>
+                    Cyber Terminal Challenge
+                </h1>
+                <p class="lead">Master cybersecurity commands through interactive gameplay</p>
+            </div>
+
+            <!-- Game Stats -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="stat-card text-center glow-effect">
+                        <i class="fas fa-clock text-warning"></i>
+                        <h4 id="game-timer">5:00</h4>
+                        <p>Time Left</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center glow-effect">
+                        <i class="fas fa-star text-success"></i>
+                        <h4 id="game-score">0</h4>
+                        <p>Score</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center glow-effect">
+                        <i class="fas fa-target text-info"></i>
+                        <h4 id="combo-count">0</h4>
+                        <p>Combo</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center glow-effect">
+                        <i class="fas fa-level-up-alt text-danger"></i>
+                        <h4 id="game-level">1</h4>
+                        <p>Level</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Terminal Game Area -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <div class="terminal-buttons">
+                                <span class="btn-close-terminal"></span>
+                                <span class="btn-minimize-terminal"></span>
+                                <span class="btn-maximize-terminal"></span>
+                            </div>
+                            <div class="terminal-title">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                CyberGuard Security Terminal v2.0
+                            </div>
+                        </div>
+                        <div class="terminal-body" id="terminal-output">
+                            <div class="terminal-line">
+                                <span class="prompt">cyber@security:~$</span>
+                                <span class="command">Welcome to Cyber Terminal Challenge!</span>
+                            </div>
+                            <div class="terminal-line">
+                                <span class="prompt">cyber@security:~$</span>
+                                <span class="command">Type the commands as they appear below...</span>
+                            </div>
+                        </div>
+                        <div class="terminal-input-area">
+                            <span class="prompt">cyber@security:~$</span>
+                            <input type="text" id="terminal-input" class="terminal-input" placeholder="Type command here..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Challenge Panel -->
+                    <div class="challenge-panel">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-bullseye me-2"></i>
+                                    Current Challenge
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="current-challenge">
+                                    <h6 class="challenge-title">Scan for Rootkits</h6>
+                                    <p class="challenge-description">Execute the command to scan for hidden processes</p>
+                                    <div class="challenge-command">
+                                        <code id="target-command">rkhunter --check</code>
+                                    </div>
+                                    <div class="challenge-progress">
+                                        <div class="progress">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 0%" id="challenge-progress"></div>
+                                        </div>
+                                        <small class="text-muted">Progress: <span id="progress-text">0/10 characters</span></small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Power-ups -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-warning text-dark">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-magic me-2"></i>
+                                    Power-ups
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="power-ups">
+                                    <button class="btn btn-sm btn-outline-primary powerup-btn" id="hint-powerup">
+                                        <i class="fas fa-lightbulb me-1"></i>
+                                        Hint (3)
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-success powerup-btn" id="slow-time">
+                                        <i class="fas fa-clock me-1"></i>
+                                        Slow Time (2)
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger powerup-btn" id="skip-challenge">
+                                        <i class="fas fa-forward me-1"></i>
+                                        Skip (1)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Leaderboard Mini -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-trophy me-2"></i>
+                                    Top Players Today
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="mini-leaderboard">
+                                    <div class="leader-item">
+                                        <span class="rank">1.</span>
+                                        <span class="name">CyberNinja</span>
+                                        <span class="score">2,580</span>
+                                    </div>
+                                    <div class="leader-item">
+                                        <span class="rank">2.</span>
+                                        <span class="name">SecureGuru</span>
+                                        <span class="score">2,340</span>
+                                    </div>
+                                    <div class="leader-item">
+                                        <span class="rank">3.</span>
+                                        <span class="name">HackerHunter</span>
+                                        <span class="score">2,120</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Controls -->
+            <div class="text-center mt-4">
+                <button class="btn btn-success btn-lg" id="start-game">
+                    <i class="fas fa-play me-2"></i>Start Game
+                </button>
+                <button class="btn btn-warning btn-lg" id="pause-game" style="display: none;">
+                    <i class="fas fa-pause me-2"></i>Pause
+                </button>
+                <button class="btn btn-danger btn-lg" id="reset-game">
+                    <i class="fas fa-redo me-2"></i>Reset
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.terminal-container {
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    font-family: 'Courier New', monospace;
+}
+
+.terminal-header {
+    background: #3c3c3c;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.terminal-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.terminal-buttons span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.btn-close-terminal { background: #ff5f57; }
+.btn-minimize-terminal { background: #ffbd2e; }
+.btn-maximize-terminal { background: #28ca42; }
+
+.terminal-title {
+    color: #fff;
+    font-weight: 500;
+}
+
+.terminal-body {
+    background: #1e1e1e;
+    color: #00ff00;
+    padding: 20px;
+    min-height: 300px;
+    max-height: 400px;
+    overflow-y: auto;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.terminal-line {
+    margin-bottom: 5px;
+}
+
+.prompt {
+    color: #00bfff;
+    font-weight: bold;
+}
+
+.command {
+    color: #00ff00;
+    margin-left: 10px;
+}
+
+.terminal-input-area {
+    background: #2d2d2d;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    border-top: 1px solid #444;
+}
+
+.terminal-input {
+    background: transparent;
+    border: none;
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    flex: 1;
+    margin-left: 10px;
+    outline: none;
+}
+
+.terminal-input::placeholder {
+    color: #666;
+}
+
+.challenge-command {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 5px;
+    margin: 10px 0;
+    border-left: 4px solid #007bff;
+}
+
+.challenge-command code {
+    font-size: 16px;
+    font-weight: bold;
+    color: #e83e8c;
+}
+
+.power-ups {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.powerup-btn {
+    text-align: left;
+}
+
+.powerup-btn:disabled {
+    opacity: 0.5;
+}
+
+.mini-leaderboard {
+    font-size: 0.9rem;
+}
+
+.leader-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.leader-item:last-child {
+    border-bottom: none;
+}
+
+.rank {
+    font-weight: bold;
+    color: #6c757d;
+}
+
+.score {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-card i {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.challenge-panel .card {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes terminal-blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+    animation: terminal-blink 1s infinite;
+}
+</style>
+
+{% block extra_scripts %}
+<script>
+// Cyber Terminal Game Logic
+class CyberTerminalGame {
+    constructor() {
+        this.commands = [
+            'rkhunter --check',
+            'gmer.exe -scan',
+            'netstat -an | grep :80',
+            'ps aux | grep suspicious',
+            'find / -name "*.suspicious"',
+            'lsof -i :4444',
+            'chkrootkit',
+            'md5sum /bin/ps',
+            'strings /dev/mem | grep rootkit',
+            'ls -la /tmp | grep hidden'
+        ];
+        
+        this.currentCommand = '';
+        this.currentIndex = 0;
+        this.score = 0;
+        this.combo = 0;
+        this.level = 1;
+        this.timeLeft = 300; // 5 minutes
+        this.gameActive = false;
+        this.gameTimer = null;
+        
+        this.init();
+    }
+    
+    init() {
+        this.bindEvents();
+        this.newChallenge();
+    }
+    
+    bindEvents() {
+        document.getElementById('start-game').addEventListener('click', () => this.startGame());
+        document.getElementById('pause-game').addEventListener('click', () => this.pauseGame());
+        document.getElementById('reset-game').addEventListener('click', () => this.resetGame());
+        
+        const input = document.getElementById('terminal-input');
+        input.addEventListener('input', (e) => this.handleInput(e));
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.submitCommand();
+            }
+        });
+        
+        // Power-ups
+        document.getElementById('hint-powerup').addEventListener('click', () => this.useHint());
+        document.getElementById('slow-time').addEventListener('click', () => this.slowTime());
+        document.getElementById('skip-challenge').addEventListener('click', () => this.skipChallenge());
+    }
+    
+    startGame() {
+        this.gameActive = true;
+        this.timeLeft = 300;
+        this.score = 0;
+        this.combo = 0;
+        this.level = 1;
+        
+        document.getElementById('start-game').style.display = 'none';
+        document.getElementById('pause-game').style.display = 'inline-block';
+        
+        this.gameTimer = setInterval(() => this.updateTimer(), 1000);
+        this.newChallenge();
+        
+        this.addTerminalLine('Game started! Type commands as fast as possible!', 'system');
+    }
+    
+    pauseGame() {
+        this.gameActive = !this.gameActive;
+        const btn = document.getElementById('pause-game');
+        
+        if (this.gameActive) {
+            btn.innerHTML = '<i class="fas fa-pause me-2"></i>Pause';
+            this.gameTimer = setInterval(() => this.updateTimer(), 1000);
+        } else {
+            btn.innerHTML = '<i class="fas fa-play me-2"></i>Resume';
+            clearInterval(this.gameTimer);
+        }
+    }
+    
+    resetGame() {
+        this.gameActive = false;
+        clearInterval(this.gameTimer);
+        
+        document.getElementById('start-game').style.display = 'inline-block';
+        document.getElementById('pause-game').style.display = 'none';
+        
+        this.score = 0;
+        this.combo = 0;
+        this.level = 1;
+        this.timeLeft = 300;
+        this.currentIndex = 0;
+        
+        this.updateDisplay();
+        this.newChallenge();
+        
+        // Clear terminal
+        document.getElementById('terminal-output').innerHTML = `
+            <div class="terminal-line">
+                <span class="prompt">cyber@security:~$</span>
+                <span class="command">Welcome to Cyber Terminal Challenge!</span>
+            </div>
+            <div class="terminal-line">
+                <span class="prompt">cyber@security:~$</span>
+                <span class="command">Type the commands as they appear below...</span>
+            </div>
+        `;
+    }
+    
+    newChallenge() {
+        this.currentCommand = this.commands[Math.floor(Math.random() * this.commands.length)];
+        this.currentIndex = 0;
+        
+        document.getElementById('target-command').textContent = this.currentCommand;
+        document.getElementById('terminal-input').value = '';
+        this.updateProgress();
+    }
+    
+    handleInput(e) {
+        if (!this.gameActive) return;
+        
+        const input = e.target.value;
+        const targetCommand = this.currentCommand;
+        
+        // Check if input matches the beginning of target command
+        if (targetCommand.startsWith(input)) {
+            this.currentIndex = input.length;
+            e.target.style.borderColor = '#28a745';
+        } else {
+            e.target.style.borderColor = '#dc3545';
+            this.combo = 0;
+        }
+        
+        this.updateProgress();
+    }
+    
+    submitCommand() {
+        if (!this.gameActive) return;
+        
+        const input = document.getElementById('terminal-input').value;
+        
+        if (input === this.currentCommand) {
+            this.score += (100 + this.combo * 10) * this.level;
+            this.combo++;
+            
+            if (this.combo % 5 === 0) {
+                this.level++;
+                this.addTerminalLine(`Level up! Now at level ${this.level}`, 'success');
+            }
+            
+            this.addTerminalLine(`✓ ${input}`, 'success');
+            this.addTerminalLine(`Command executed successfully! +${(100 + (this.combo-1) * 10) * this.level} points`, 'system');
+            
+            this.newChallenge();
+        } else {
+            this.addTerminalLine(`✗ ${input}`, 'error');
+            this.addTerminalLine('Command failed! Try again.', 'error');
+            this.combo = 0;
+        }
+        
+        this.updateDisplay();
+    }
+    
+    updateTimer() {
+        if (!this.gameActive) return;
+        
+        this.timeLeft--;
+        
+        if (this.timeLeft <= 0) {
+            this.endGame();
+        }
+        
+        this.updateDisplay();
+    }
+    
+    updateDisplay() {
+        const minutes = Math.floor(this.timeLeft / 60);
+        const seconds = this.timeLeft % 60;
+        document.getElementById('game-timer').textContent = 
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
+        
+        document.getElementById('game-score').textContent = this.score.toLocaleString();
+        document.getElementById('combo-count').textContent = this.combo;
+        document.getElementById('game-level').textContent = this.level;
+    }
+    
+    updateProgress() {
+        const progress = (this.currentIndex / this.currentCommand.length) * 100;
+        document.getElementById('challenge-progress').style.width = progress + '%';
+        document.getElementById('progress-text').textContent = 
+            `${this.currentIndex}/${this.currentCommand.length} characters`;
+    }
+    
+    addTerminalLine(text, type = 'normal') {
+        const output = document.getElementById('terminal-output');
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        
+        let className = 'command';
+        if (type === 'success') className = 'command text-success';
+        if (type === 'error') className = 'command text-danger';
+        if (type === 'system') className = 'command text-info';
+        
+        line.innerHTML = `
+            <span class="prompt">cyber@security:~$</span>
+            <span class="${className}">${text}</span>
+        `;
+        
+        output.appendChild(line);
+        output.scrollTop = output.scrollHeight;
+    }
+    
+    endGame() {
+        this.gameActive = false;
+        clearInterval(this.gameTimer);
+        
+        this.addTerminalLine(`Game Over! Final Score: ${this.score.toLocaleString()}`, 'system');
+        this.addTerminalLine(`Level Reached: ${this.level}`, 'system');
+        
+        // Show achievement if high score
+        if (this.score > 1000) {
+            this.showAchievement('Terminal Master', 'Scored over 1000 points!');
+        }
+    }
+    
+    useHint() {
+        if (!this.gameActive) return;
+        
+        const input = document.getElementById('terminal-input');
+        const nextChar = this.currentCommand[this.currentIndex];
+        
+        if (nextChar) {
+            input.value += nextChar;
+            this.handleInput({ target: input });
+        }
+    }
+    
+    slowTime() {
+        // Implement slow time power-up
+        this.addTerminalLine('Time slowed down for 10 seconds!', 'system');
+    }
+    
+    skipChallenge() {
+        this.addTerminalLine('Challenge skipped!', 'system');
+        this.newChallenge();
+    }
+    
+    showAchievement(title, description) {
+        // Trigger confetti and show achievement notification
+        if (window.triggerConfetti) {
+            window.triggerConfetti();
+        }
+        
+        if (window.showAchievement) {
+            window.showAchievement(title, description, '🏆');
+        }
+    }
+}
+
+// Initialize game when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    new CyberTerminalGame();
+});
+</script>
+{% endblock %}
+{% endblock %}

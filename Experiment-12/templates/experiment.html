@@ -1,0 +1,425 @@
+{% extends "base.html" %}
+
+{% block title %}Experiment - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Progress Bar -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="progress-container">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h2 class="h4 mb-0">Learning Progress</h2>
+                    <span class="badge bg-primary">Step {{ current_step }} of 5</span>
+                </div>
+                <div class="progress" style="height: 10px;">
+                    <div class="progress-bar bg-success" style="width: {{ (current_step / 5) * 100 }}%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step Content -->
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            {% if current_step == 1 %}
+            <!-- Step 1: What are rootkits? -->
+            <div class="step-card animate-slide-in">
+                <div class="step-header">
+                    <i class="fas fa-virus step-icon text-danger"></i>
+                    <h3>Step 1: Understanding Rootkits</h3>
+                </div>
+                
+                <div class="step-content">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Definition:</strong> A rootkit is a collection of malicious software designed to remain hidden on a computer while maintaining persistent access.
+                    </div>
+                    
+                    <h4>What are Rootkits?</h4>
+                    <p>Rootkits are among the most dangerous types of malware because they:</p>
+                    
+                    <ul class="feature-list">
+                        <li><i class="fas fa-eye-slash text-warning"></i> <strong>Hide their presence</strong> from users and security software</li>
+                        <li><i class="fas fa-key text-danger"></i> <strong>Maintain access</strong> even after system reboots</li>
+                        <li><i class="fas fa-cogs text-info"></i> <strong>Modify system functions</strong> at the kernel level</li>
+                        <li><i class="fas fa-shield-alt text-success"></i> <strong>Bypass security measures</strong> by operating at low levels</li>
+                    </ul>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="info-box bg-light">
+                                <h5><i class="fas fa-layer-group me-2"></i>Types of Rootkits</h5>
+                                <ul class="mb-0">
+                                    <li>Application Level</li>
+                                    <li>Library Level</li>
+                                    <li>Kernel Level</li>
+                                    <li>Hardware/Firmware Level</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="info-box bg-light">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Common Symptoms</h5>
+                                <ul class="mb-0">
+                                    <li>Slow system performance</li>
+                                    <li>Unusual network activity</li>
+                                    <li>Modified system files</li>
+                                    <li>Disabled security software</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box mt-4">
+                        <i class="fas fa-lightbulb text-warning"></i>
+                        <strong>Remember:</strong> Detection requires specialized tools because rootkits actively hide from normal system monitoring.
+                    </div>
+                </div>
+            </div>
+            
+            {% elif current_step == 2 %}
+            <!-- Step 2: rkhunter overview -->
+            <div class="step-card animate-slide-in">
+                <div class="step-header">
+                    <i class="fab fa-linux step-icon text-warning"></i>
+                    <h3>Step 2: rkhunter for Linux Systems</h3>
+                </div>
+                
+                <div class="step-content">
+                    <div class="alert alert-success">
+                        <i class="fas fa-terminal me-2"></i>
+                        <strong>rkhunter:</strong> A Unix-based tool that scans for rootkits, backdoors, and local exploits.
+                    </div>
+                    
+                    <h4>Installation</h4>
+                    <div class="code-block">
+                        <code>
+                            # Ubuntu/Debian<br>
+                            sudo apt-get update<br>
+                            sudo apt-get install rkhunter<br><br>
+                            # CentOS/RHEL<br>
+                            sudo yum install rkhunter
+                        </code>
+                    </div>
+                    
+                    <h4 class="mt-4">Basic Usage</h4>
+                    <div class="command-examples">
+                        <div class="command-item">
+                            <h6><i class="fas fa-play-circle text-success"></i> Update Database</h6>
+                            <code>sudo rkhunter --update</code>
+                            <small class="text-muted">Updates the signature database</small>
+                        </div>
+                        
+                        <div class="command-item">
+                            <h6><i class="fas fa-search text-primary"></i> System Scan</h6>
+                            <code>sudo rkhunter --check</code>
+                            <small class="text-muted">Performs a complete system scan</small>
+                        </div>
+                        
+                        <div class="command-item">
+                            <h6><i class="fas fa-file-alt text-info"></i> Generate Report</h6>
+                            <code>sudo rkhunter --check --report-warnings-only</code>
+                            <small class="text-muted">Shows only warnings and issues</small>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">What rkhunter Checks</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="check-list">
+                                <li><i class="fas fa-check text-success"></i> MD5 hash changes</li>
+                                <li><i class="fas fa-check text-success"></i> Default directories</li>
+                                <li><i class="fas fa-check text-success"></i> Wrong file permissions</li>
+                                <li><i class="fas fa-check text-success"></i> Suspicious strings</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="check-list">
+                                <li><i class="fas fa-check text-success"></i> Hidden files</li>
+                                <li><i class="fas fa-check text-success"></i> Kernel modules</li>
+                                <li><i class="fas fa-check text-success"></i> Network interfaces</li>
+                                <li><i class="fas fa-check text-success"></i> Startup files</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% elif current_step == 3 %}
+            <!-- Step 3: GMER overview -->
+            <div class="step-card animate-slide-in">
+                <div class="step-header">
+                    <i class="fab fa-windows step-icon text-info"></i>
+                    <h3>Step 3: GMER for Windows Systems</h3>
+                </div>
+                
+                <div class="step-content">
+                    <div class="alert alert-info">
+                        <i class="fas fa-desktop me-2"></i>
+                        <strong>GMER:</strong> A comprehensive anti-malware tool for Windows that detects and removes rootkits.
+                    </div>
+                    
+                    <h4>Download and Setup</h4>
+                    <div class="steps-list">
+                        <div class="step-item">
+                            <span class="step-number">1</span>
+                            <div>
+                                <strong>Download</strong> from the official GMER website
+                                <small class="text-muted d-block">Always use the official source to avoid malware</small>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">2</span>
+                            <div>
+                                <strong>No installation required</strong> - it's a portable executable
+                                <small class="text-muted d-block">Can be run from USB drives or temporary locations</small>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">3</span>
+                            <div>
+                                <strong>Run as Administrator</strong> for full system access
+                                <small class="text-muted d-block">Required for kernel-level scanning</small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">GMER Interface</h4>
+                    <div class="interface-tabs">
+                        <div class="tab-item">
+                            <h6><i class="fas fa-cog text-primary"></i> System Tab</h6>
+                            <p>Shows system information and running processes</p>
+                        </div>
+                        <div class="tab-item">
+                            <h6><i class="fas fa-microchip text-warning"></i> Rootkit Tab</h6>
+                            <p>Displays detected rootkit components and activities</p>
+                        </div>
+                        <div class="tab-item">
+                            <h6><i class="fas fa-network-wired text-info"></i> Services Tab</h6>
+                            <p>Lists system services and their status</p>
+                        </div>
+                        <div class="tab-item">
+                            <h6><i class="fas fa-folder text-success"></i> Files Tab</h6>
+                            <p>Shows file system modifications and hidden files</p>
+                        </div>
+                    </div>
+                    
+                    <div class="warning-box mt-4">
+                        <i class="fas fa-exclamation-triangle text-warning"></i>
+                        <strong>Important:</strong> GMER can interfere with some antivirus software. Disable real-time protection during scanning.
+                    </div>
+                </div>
+            </div>
+            
+            {% elif current_step == 4 %}
+            <!-- Step 4: Reading results and removal -->
+            <div class="step-card animate-slide-in">
+                <div class="step-header">
+                    <i class="fas fa-search step-icon text-success"></i>
+                    <h3>Step 4: Interpreting Results & Removal</h3>
+                </div>
+                
+                <div class="step-content">
+                    <h4>Understanding Scan Results</h4>
+                    
+                    <div class="result-types">
+                        <div class="result-type success">
+                            <i class="fas fa-check-circle text-success"></i>
+                            <div>
+                                <h6>Clean/OK</h6>
+                                <p>No issues detected - system component is normal</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-type warning">
+                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                            <div>
+                                <h6>Warning</h6>
+                                <p>Suspicious activity or modified files - requires investigation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-type danger">
+                            <i class="fas fa-times-circle text-danger"></i>
+                            <div>
+                                <h6>Infected/Malware</h6>
+                                <p>Confirmed malicious activity - immediate action required</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Removal Strategies</h4>
+                    
+                    <div class="removal-steps">
+                        <div class="removal-step">
+                            <h6><i class="fas fa-shield-alt text-primary"></i> Immediate Actions</h6>
+                            <ul>
+                                <li>Disconnect from network if actively compromised</li>
+                                <li>Boot from external antivirus rescue disk</li>
+                                <li>Document all findings for analysis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="removal-step">
+                            <h6><i class="fas fa-tools text-warning"></i> Removal Process</h6>
+                            <ul>
+                                <li>Use multiple scanning tools for confirmation</li>
+                                <li>Remove infected files (quarantine first)</li>
+                                <li>Restore modified system files from backups</li>
+                                <li>Update all security software</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="removal-step">
+                            <h6><i class="fas fa-redo text-success"></i> Recovery</h6>
+                            <ul>
+                                <li>Change all passwords after cleaning</li>
+                                <li>Monitor system for suspicious activity</li>
+                                <li>Implement additional security measures</li>
+                                <li>Regular scanning schedule</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="best-practices mt-4">
+                        <h5><i class="fas fa-star text-warning"></i> Best Practices</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>Regular system scans</li>
+                                    <li>Keep software updated</li>
+                                    <li>Use multiple detection tools</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul>
+                                    <li>Maintain clean backups</li>
+                                    <li>Monitor system behavior</li>
+                                    <li>User education and awareness</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            {% else %}
+            <!-- Step 5: Extra concepts -->
+            <div class="step-card animate-slide-in">
+                <div class="step-header">
+                    <i class="fas fa-graduation-cap step-icon text-purple"></i>
+                    <h3>Step 5: Advanced Concepts</h3>
+                </div>
+                
+                <div class="step-content">
+                    <h4>SHA-1 Hashes and File Integrity</h4>
+                    <div class="concept-box">
+                        <p><strong>SHA-1 (Secure Hash Algorithm 1)</strong> creates a unique 160-bit fingerprint for files:</p>
+                        <ul>
+                            <li>Any change to a file results in a completely different hash</li>
+                            <li>Used to detect unauthorized modifications</li>
+                            <li>Critical for verifying system file integrity</li>
+                        </ul>
+                        
+                        <div class="example-box mt-3">
+                            <h6>Example:</h6>
+                            <code>
+                                Original: da39a3ee5e6b4b0d3255bfef95601890afd80709<br>
+                                Modified: 356a192b7913b04c54574d18c28d46e6395428ab
+                            </code>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Hidden Files and Steganography</h4>
+                    <div class="concept-box">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-eye-slash text-warning"></i> File Hiding Techniques</h6>
+                                <ul>
+                                    <li>Alternate Data Streams (Windows)</li>
+                                    <li>Hidden file attributes</li>
+                                    <li>Rootkit file masking</li>
+                                    <li>Process hiding</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-search text-info"></i> Detection Methods</h6>
+                                <ul>
+                                    <li>Command-line tools (dir /a, ls -la)</li>
+                                    <li>Specialized forensic software</li>
+                                    <li>Hash comparison</li>
+                                    <li>Memory analysis</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mt-4">Kernel Modules and System Calls</h4>
+                    <div class="concept-box">
+                        <div class="alert alert-warning">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            <strong>Kernel-level rootkits</strong> are the most dangerous because they operate at the lowest system level.
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>How Kernel Rootkits Work:</h6>
+                                <ul>
+                                    <li>Modify system call table</li>
+                                    <li>Hook kernel functions</li>
+                                    <li>Load malicious kernel modules</li>
+                                    <li>Manipulate memory structures</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Detection Challenges:</h6>
+                                <ul>
+                                    <li>Operating at same level as OS</li>
+                                    <li>Can hide from user-space tools</li>
+                                    <li>Requires specialized detection</li>
+                                    <li>Hardware-assisted security needed</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="completion-box mt-4">
+                        <i class="fas fa-trophy text-warning"></i>
+                        <strong>Congratulations!</strong> You've completed the theoretical foundation. Ready to practice with simulations?
+                        <div class="mt-3">
+                            <a href="{{ url_for('simulation') }}" class="btn btn-primary">
+                                <i class="fas fa-terminal me-2"></i>Start Simulation
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Navigation -->
+            <div class="step-navigation mt-4">
+                <div class="d-flex justify-content-between">
+                    {% if current_step > 1 %}
+                    <a href="{{ url_for('experiment_prev') }}" class="btn btn-outline-secondary">
+                        <i class="fas fa-chevron-left me-2"></i>Previous
+                    </a>
+                    {% else %}
+                    <div></div>
+                    {% endif %}
+                    
+                    {% if current_step < 5 %}
+                    <a href="{{ url_for('experiment_next') }}" class="btn btn-primary">
+                        Next<i class="fas fa-chevron-right ms-2"></i>
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('simulation') }}" class="btn btn-success">
+                        Try Simulation<i class="fas fa-terminal ms-2"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+Create a Flask-based Python web application titled “CyberGuard Lab – Rootkit Hunter Virtual Lab” that allows students to learn about rootkits and understand how to detect and remove them using tools like rkhunter (for Linux) and GMER (for Windows).
+
+🏗 App Structure:
+Use Flask as the backend framework.
+
+Use HTML/CSS (Bootstrap or Tailwind) for styling and layout.
+
+Use JavaScript for interactive quiz functionality.
+
+Organize the app with these routes:
+
+/ — Home page (intro and animated welcome).
+
+/experiment — Step-by-step animated explanation of the experiment.
+
+/simulation — Simulated terminal for rkhunter and GUI for GMER.
+
+/quiz — 5-question MCQ quiz based on the experiment.
+
+/result — Quiz results and experiment completion summary.
+
+💡 Features to Include:
+Animated explanation using GIFs or Lottie animations.
+
+Clear step-by-step cards with navigation:
+
+Step 1: What are rootkits?
+
+Step 2: rkhunter overview (Linux) — Installation, Scan, Output.
+
+Step 3: GMER overview (Windows) — Download, Scan, Detect.
+
+Step 4: How to read results and remove malware.
+
+Step 5: Extra concepts (SHA-1 hashes, hidden files, kernel modules).
+
+Quiz functionality with JSON-based questions and scoring.
+
+Use simulated output (fake rkhunter scan log, fake GMER GUI output).
+
+Create interactive buttons like "Start Scan", "Disable", "Delete".
+
+📁 File/Folder Structure:
+pgsql
+Copy
+Edit
+CyberGuardLab/
+├── app.py
+├── templates/
+│   ├── index.html
+│   ├── experiment.html
+│   ├── simulation.html
+│   ├── quiz.html
+│   └── result.html
+├── static/
+│   ├── css/
+│   ├── js/
+│   └── animations/
+├── data/
+│   └── questions.json
+└── utils/
+    └── cleanup.py
+✅ Requirements:
+All experiment steps must be clearly explained with how & why they work.
+
+Use educational tone and provide students with tooltips, summaries, and examples.
+
+Remove any unnecessary or temporary files (e.g., __pycache__, dummy logs).
+
+Use session/cookies to store quiz score.
+
+Optionally allow PDF export of student results.
+
+🧪 Quiz Example:
+Provide 5 MCQs about:
+
+Rootkit purpose
+
+GMER support OS
+
+What does rkhunter --check do?
+
+SHA-1 hash purpose
+
+How to remove a detected rootkit
+
+🎯 Outcome:
+Students should be able to simulate malware scanning, understand every concept involved, and be assessed with a quiz. This virtual lab must be fully animated, clear, and engaging.

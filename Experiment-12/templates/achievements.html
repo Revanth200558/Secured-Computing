@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Achievements - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary mb-3">
+                    <i class="fas fa-trophy me-3 text-warning"></i>
+                    Your Achievements
+                </h1>
+                <p class="lead text-muted">Track your cybersecurity learning milestones</p>
+            </div>
+
+            <!-- Achievement Stats -->
+            <div class="row mb-5">
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-medal text-warning"></i>
+                        </div>
+                        <h3 class="stat-number">{{ earned|length }}</h3>
+                        <p class="stat-label">Achievements Earned</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-flask text-info"></i>
+                        </div>
+                        <h3 class="stat-number">{{ user_stats.experiments_completed or 0 }}</h3>
+                        <p class="stat-label">Experiments Completed</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-terminal text-success"></i>
+                        </div>
+                        <h3 class="stat-number">{{ user_stats.simulations_run or 0 }}</h3>
+                        <p class="stat-label">Simulations Run</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap text-primary"></i>
+                        </div>
+                        <h3 class="stat-number">{{ user_stats.quizzes_taken or 0 }}</h3>
+                        <p class="stat-label">Quizzes Taken</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Grid -->
+            <div class="row">
+                {% for achievement in achievements %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="achievement-card {% if achievement.name in (earned|map(attribute='name')|list) %}earned{% else %}locked{% endif %}">
+                        <div class="achievement-icon">
+                            <i class="{{ achievement.icon }} text-{{ achievement.color }}"></i>
+                        </div>
+                        <div class="achievement-content">
+                            <h5 class="achievement-title">{{ achievement.name }}</h5>
+                            <p class="achievement-description">{{ achievement.description }}</p>
+                            {% if achievement.name in (earned|map(attribute='name')|list) %}
+                            <div class="achievement-badge">
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check me-1"></i>Earned
+                                </span>
+                            </div>
+                            {% else %}
+                            <div class="achievement-badge">
+                                <span class="badge bg-secondary">
+                                    <i class="fas fa-lock me-1"></i>Locked
+                                </span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center mt-5">
+                <div class="btn-group" role="group">
+                    <a href="{{ url_for('experiment') }}" class="btn btn-primary">
+                        <i class="fas fa-flask me-2"></i>Continue Learning
+                    </a>
+                    <a href="{{ url_for('simulation') }}" class="btn btn-outline-info">
+                        <i class="fas fa-terminal me-2"></i>Try Simulation
+                    </a>
+                    <a href="{{ url_for('quiz') }}" class="btn btn-outline-warning">
+                        <i class="fas fa-question-circle me-2"></i>Take Quiz
+                    </a>
+                    <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-success">
+                        <i class="fas fa-chart-line me-2"></i>View Leaderboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    margin-bottom: 20px;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: #7f8c8d;
+    font-weight: 500;
+    margin: 0;
+}
+
+.achievement-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.achievement-card.earned {
+    border: 2px solid #28a745;
+    background: linear-gradient(135deg, #fff, #f8fff9);
+}
+
+.achievement-card.locked {
+    opacity: 0.6;
+    filter: grayscale(50%);
+}
+
+.achievement-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.achievement-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.achievement-title {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.achievement-description {
+    color: #7f8c8d;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.achievement-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.achievement-card.earned::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+    transform: rotate(45deg);
+    animation: shine 2s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    50% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    100% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}Home - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="display-4 fw-bold text-primary mb-4 animate-fade-in">
+                        <i class="fas fa-shield-alt me-3"></i>
+                        CyberGuard Lab
+                    </h1>
+                    <h2 class="h3 text-secondary mb-4 animate-fade-in-delay">
+                        Rootkit Hunter Virtual Lab
+                    </h2>
+                    <p class="lead mb-4 animate-fade-in-delay-2">
+                        Master the art of rootkit detection and removal using industry-standard tools 
+                        like rkhunter and GMER in a safe, simulated environment.
+                    </p>
+                    {% if returning_user %}
+                    <div class="welcome-back-banner mb-4 animate-fade-in-delay-3">
+                        <div class="alert alert-info">
+                            <i class="fas fa-user-check me-2"></i>
+                            <strong>Welcome back!</strong> You've completed {{ user_stats.experiments_completed }} experiments and {{ user_stats.simulations_run }} simulations.
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="d-flex flex-wrap gap-3 animate-fade-in-delay-3">
+                        <a href="{{ url_for('experiment') }}" class="btn btn-primary btn-lg pulse-button">
+                            <i class="fas fa-play me-2"></i>
+                            {% if returning_user %}Continue Learning{% else %}Start Learning{% endif %}
+                        </a>
+                        <a href="{{ url_for('simulation') }}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-terminal me-2"></i>
+                            Try Simulation
+                        </a>
+                        {% if user_stats.achievements %}
+                        <a href="{{ url_for('achievements') }}" class="btn btn-warning btn-lg">
+                            <i class="fas fa-trophy me-2"></i>
+                            View Achievements
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-illustration text-center animate-float">
+                    <i class="fas fa-bug security-icon text-danger"></i>
+                    <i class="fas fa-search scan-icon text-primary"></i>
+                    <i class="fas fa-check-circle success-icon text-success"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<section class="features-section py-5 bg-light">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="h1 fw-bold mb-3">What You'll Learn</h2>
+                <p class="lead text-muted">Comprehensive cybersecurity education through hands-on virtual labs</p>
+            </div>
+        </div>
+        
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100 interactive-card glow-effect">
+                    <div class="feature-icon bounce-icon">
+                        <i class="fas fa-virus text-danger"></i>
+                    </div>
+                    <h4>Rootkit Fundamentals</h4>
+                    <p class="text-muted">
+                        Understand what rootkits are, how they work, and why they're dangerous to system security.
+                    </p>
+                    <div class="feature-stats mt-3">
+                        <span class="badge bg-danger">Critical</span>
+                        <small class="text-muted ms-2">5 modules</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 2 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100 interactive-card glow-effect">
+                    <div class="feature-icon bounce-icon" style="animation-delay: 0.5s;">
+                        <i class="fab fa-linux text-warning"></i>
+                    </div>
+                    <h4>rkhunter Mastery</h4>
+                    <p class="text-muted">
+                        Learn to use rkhunter for Linux systems - installation, scanning, and interpreting results.
+                    </p>
+                    <div class="feature-stats mt-3">
+                        <span class="badge bg-warning">Linux</span>
+                        <small class="text-muted ms-2">CLI Tools</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 3 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100 interactive-card glow-effect">
+                    <div class="feature-icon bounce-icon" style="animation-delay: 1s;">
+                        <i class="fab fa-windows text-info"></i>
+                    </div>
+                    <h4>GMER Expertise</h4>
+                    <p class="text-muted">
+                        Master GMER for Windows environments - detection techniques and malware removal strategies.
+                    </p>
+                    <div class="feature-stats mt-3">
+                        <span class="badge bg-info">Windows</span>
+                        <small class="text-muted ms-2">GUI Tools</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Feature 4 -->
+            <div class="col-md-6 col-lg-3">
+                <div class="feature-card h-100 interactive-card glow-effect">
+                    <div class="feature-icon bounce-icon" style="animation-delay: 1.5s;">
+                        <i class="fas fa-graduation-cap text-success"></i>
+                    </div>
+                    <h4>Interactive Assessment</h4>
+                    <p class="text-muted">
+                        Test your knowledge with comprehensive quizzes and receive detailed performance feedback.
+                    </p>
+                    <div class="feature-stats mt-3">
+                        <span class="badge bg-success">Quiz</span>
+                        <small class="text-muted ms-2">5 questions</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Learning Path Section -->
+<section class="learning-path-section py-5">
+    <div class="container">
+        <div class="row text-center mb-5">
+            <div class="col-12">
+                <h2 class="h1 fw-bold mb-3">Your Learning Journey</h2>
+                <p class="lead text-muted">Follow our structured approach to master rootkit detection</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="learning-path">
+                    <!-- Step 1 -->
+                    <div class="learning-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Theory & Fundamentals</h4>
+                            <p>Learn about rootkits, their types, and detection methods</p>
+                            <a href="{{ url_for('experiment') }}" class="btn btn-sm btn-outline-primary">
+                                Start Experiment
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="learning-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Hands-on Simulation</h4>
+                            <p>Practice with simulated rkhunter and GMER tools</p>
+                            <a href="{{ url_for('simulation') }}" class="btn btn-sm btn-outline-primary">
+                                Try Simulation
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="learning-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Knowledge Assessment</h4>
+                            <p>Test your understanding with interactive quizzes</p>
+                            <a href="{{ url_for('quiz') }}" class="btn btn-sm btn-outline-primary">
+                                Take Quiz
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="cta-section py-5 bg-primary text-white">
+    <div class="container text-center">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="h1 fw-bold mb-3">Ready to Become a Cybersecurity Expert?</h2>
+                <p class="lead mb-4">
+                    Join thousands of students who have mastered rootkit detection through our interactive virtual labs.
+                </p>
+                <a href="{{ url_for('experiment') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-rocket me-2"></i>
+                    Begin Your Journey
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

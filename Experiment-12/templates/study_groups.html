@@ -1,0 +1,747 @@
+{% extends "base.html" %}
+
+{% block title %}Study Groups - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-primary">
+                    <i class="fas fa-users me-3 bounce-icon"></i>
+                    Study Groups
+                </h1>
+                <p class="lead">Learn together, grow together - Join collaborative cybersecurity study sessions</p>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="row mb-5">
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-users text-primary"></i>
+                        </div>
+                        <h4>45</h4>
+                        <p>Active Members</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments text-success"></i>
+                        </div>
+                        <h4>{{ groups|length }}</h4>
+                        <p>Study Groups</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock text-warning"></i>
+                        </div>
+                        <h4>24/7</h4>
+                        <p>Always Active</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card text-center">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy text-danger"></i>
+                        </div>
+                        <h4>15</h4>
+                        <p>Achievements</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Groups -->
+            <div class="row">
+                {% for group in groups %}
+                <div class="col-lg-4 mb-4">
+                    <div class="group-card interactive-card h-100">
+                        <div class="group-header">
+                            <div class="group-avatar">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="group-info">
+                                <h5 class="group-name">{{ group.name }}</h5>
+                                <span class="level-badge level-{{ group.level.lower() }}">
+                                    {{ group.level }}
+                                </span>
+                            </div>
+                            <div class="online-indicator">
+                                <span class="online-count">{{ group.online }}</span>
+                                <span class="online-dot"></span>
+                            </div>
+                        </div>
+
+                        <div class="group-activity">
+                            <h6>Current Activity:</h6>
+                            <p class="activity-text">{{ group.activity }}</p>
+                        </div>
+
+                        <div class="group-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-users me-2 text-muted"></i>
+                                <span>{{ group.members }} members</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-circle me-2 text-success"></i>
+                                <span>{{ group.online }} online now</span>
+                            </div>
+                        </div>
+
+                        <div class="group-actions">
+                            <button class="btn btn-primary btn-group-action" onclick="joinGroup('{{ group.name }}')">
+                                <i class="fas fa-sign-in-alt me-2"></i>Join Group
+                            </button>
+                            <button class="btn btn-outline-info btn-group-action" onclick="previewGroup('{{ group.name }}')">
+                                <i class="fas fa-eye me-2"></i>Preview
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Live Chat Preview -->
+            <div class="row mt-5">
+                <div class="col-lg-8">
+                    <div class="chat-preview-card">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-comments me-2"></i>
+                                    Live Group Chat - Rootkit Hunters
+                                    <small class="float-end">
+                                        <span class="online-indicator-small"></span>
+                                        8 online
+                                    </small>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="chat-messages" id="chat-messages">
+                                    <div class="message">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-user-ninja"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="username">CyberNinja</span>
+                                                <span class="timestamp">2 minutes ago</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Has anyone tried the new rkhunter --check --sk command? It's really useful for system checks!
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="message">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-user-graduate"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="username">SecureStudent</span>
+                                                <span class="timestamp">1 minute ago</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Yes! I just ran it on my virtual machine. Found some interesting logs in /var/log/rkhunter.log
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="message">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-user-shield"></i>
+                                        </div>
+                                        <div class="message-content">
+                                            <div class="message-header">
+                                                <span class="username">DefenseExpert</span>
+                                                <span class="timestamp">30 seconds ago</span>
+                                            </div>
+                                            <div class="message-text">
+                                                Great discussion! Let's also explore GMER for Windows analysis. Who wants to pair up for the next exercise?
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="typing-indicator">
+                                        <div class="message-avatar">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div class="typing-dots">
+                                            <span>MalwareHunter is typing</span>
+                                            <div class="dots">
+                                                <span></span>
+                                                <span></span>
+                                                <span></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="chat-input-area">
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Type your message..." id="chat-input">
+                                        <button class="btn btn-primary" onclick="sendMessage()">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Group Schedule -->
+                    <div class="schedule-card">
+                        <div class="card">
+                            <div class="card-header bg-warning text-dark">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    Upcoming Sessions
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="session-item">
+                                    <div class="session-time">
+                                        <div class="time">2:00 PM</div>
+                                        <div class="date">Today</div>
+                                    </div>
+                                    <div class="session-details">
+                                        <h6>Advanced Rootkit Analysis</h6>
+                                        <p class="small">Rootkit Hunters Group</p>
+                                        <span class="session-badge">Live Session</span>
+                                    </div>
+                                </div>
+
+                                <div class="session-item">
+                                    <div class="session-time">
+                                        <div class="time">7:00 PM</div>
+                                        <div class="date">Today</div>
+                                    </div>
+                                    <div class="session-details">
+                                        <h6>GMER Tutorial Workshop</h6>
+                                        <p class="small">Security Newbies</p>
+                                        <span class="session-badge">Workshop</span>
+                                    </div>
+                                </div>
+
+                                <div class="session-item">
+                                    <div class="session-time">
+                                        <div class="time">10:00 AM</div>
+                                        <div class="date">Tomorrow</div>
+                                    </div>
+                                    <div class="session-details">
+                                        <h6>Kernel-level Deep Dive</h6>
+                                        <p class="small">Advanced Defenders</p>
+                                        <span class="session-badge">Expert</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Create Group -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-plus me-2"></i>
+                                Create New Group
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small">Start your own study group and invite friends to learn together!</p>
+                            <button class="btn btn-success btn-sm" onclick="createGroup()">
+                                <i class="fas fa-users me-1"></i>Create Group
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Study Rewards -->
+                    <div class="card mt-3">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0">
+                                <i class="fas fa-gift me-2"></i>
+                                Group Rewards
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="reward-item">
+                                <i class="fas fa-medal text-warning"></i>
+                                <span>Group Study Streak (5 days)</span>
+                            </div>
+                            <div class="reward-item">
+                                <i class="fas fa-star text-primary"></i>
+                                <span>Collaborative Achievement</span>
+                            </div>
+                            <div class="reward-item">
+                                <i class="fas fa-crown text-danger"></i>
+                                <span>Top Contributor Badge</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.stat-card h4 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.group-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.group-card:hover {
+    border-color: #007bff;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.group-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.group-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+}
+
+.group-info {
+    flex: 1;
+}
+
+.group-name {
+    margin: 0 0 5px 0;
+    color: #2c3e50;
+}
+
+.level-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.level-beginner { background: #d4edda; color: #155724; }
+.level-intermediate { background: #fff3cd; color: #856404; }
+.level-expert { background: #f8d7da; color: #721c24; }
+
+.online-indicator {
+    text-align: center;
+}
+
+.online-count {
+    display: block;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #28a745;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+.group-activity {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.group-activity h6 {
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+
+.activity-text {
+    margin: 0;
+    color: #2c3e50;
+    font-style: italic;
+}
+
+.group-stats {
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    margin-bottom: 8px;
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+
+.group-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-group-action {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.chat-messages {
+    max-height: 400px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.message-content {
+    flex: 1;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.username {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.timestamp {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.message-text {
+    background: white;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: #2c3e50;
+    line-height: 1.4;
+}
+
+.typing-indicator {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6c757d;
+    font-style: italic;
+}
+
+.dots {
+    display: flex;
+    gap: 3px;
+}
+
+.dots span {
+    width: 6px;
+    height: 6px;
+    background: #6c757d;
+    border-radius: 50%;
+    animation: typing 1.4s infinite;
+}
+
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+
+.chat-input-area {
+    border-top: 1px solid #dee2e6;
+    padding-top: 15px;
+}
+
+.session-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.session-item:last-child {
+    border-bottom: none;
+}
+
+.session-time {
+    text-align: center;
+    min-width: 60px;
+}
+
+.session-time .time {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.session-time .date {
+    font-size: 0.8rem;
+    color: #6c757d;
+}
+
+.session-details h6 {
+    margin-bottom: 5px;
+    color: #2c3e50;
+}
+
+.session-details p {
+    margin-bottom: 8px;
+    color: #6c757d;
+}
+
+.session-badge {
+    padding: 2px 8px;
+    background: #e3f2fd;
+    color: #1976d2;
+    border-radius: 4px;
+    font-size: 0.75rem;
+}
+
+.reward-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.reward-item:last-child {
+    border-bottom: none;
+}
+
+.online-indicator-small {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #28a745;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes typing {
+    0%, 60%, 100% { transform: scale(1); opacity: 0.5; }
+    30% { transform: scale(1.2); opacity: 1; }
+}
+</style>
+
+{% block extra_scripts %}
+<script>
+function joinGroup(groupName) {
+    alert(`Joining ${groupName}... Welcome to the group!`);
+    
+    // Simulate joining animation
+    setTimeout(() => {
+        if (window.showAchievement) {
+            window.showAchievement('Group Joined!', `You're now part of ${groupName}`, '👥');
+        }
+    }, 500);
+}
+
+function previewGroup(groupName) {
+    const modal = document.createElement('div');
+    modal.innerHTML = `
+        <div class="modal fade" id="previewModal" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Preview: ${groupName}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="group-preview">
+                            <h6>Recent Discussions:</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">• "Best practices for rkhunter configuration"</li>
+                                <li class="mb-2">• "Understanding GMER scan results"</li>
+                                <li class="mb-2">• "Weekly challenge: Hidden process detection"</li>
+                            </ul>
+                            <h6 class="mt-3">Active Members:</h6>
+                            <div class="member-avatars">
+                                <span class="member-avatar">🥷</span>
+                                <span class="member-avatar">👨‍💻</span>
+                                <span class="member-avatar">🛡️</span>
+                                <span class="member-avatar">👩‍🔬</span>
+                                <span class="member-count">+8 more</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" onclick="joinGroup('${groupName}')">Join Group</button>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    const bootstrapModal = new bootstrap.Modal(document.getElementById('previewModal'));
+    bootstrapModal.show();
+    
+    // Clean up when modal is hidden
+    document.getElementById('previewModal').addEventListener('hidden.bs.modal', function() {
+        document.body.removeChild(modal);
+    });
+}
+
+function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const message = input.value.trim();
+    
+    if (message === '') return;
+    
+    const messagesContainer = document.getElementById('chat-messages');
+    const newMessage = document.createElement('div');
+    newMessage.className = 'message';
+    newMessage.innerHTML = `
+        <div class="message-avatar">
+            <i class="fas fa-user"></i>
+        </div>
+        <div class="message-content">
+            <div class="message-header">
+                <span class="username">You</span>
+                <span class="timestamp">just now</span>
+            </div>
+            <div class="message-text">${message}</div>
+        </div>
+    `;
+    
+    // Remove typing indicator
+    const typingIndicator = messagesContainer.querySelector('.typing-indicator');
+    if (typingIndicator) {
+        typingIndicator.remove();
+    }
+    
+    messagesContainer.appendChild(newMessage);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    
+    input.value = '';
+    
+    // Simulate responses
+    setTimeout(() => {
+        const responses = [
+            "Great question! Let me help you with that.",
+            "I've had the same issue. Try checking the logs first.",
+            "That's an excellent point about security analysis!",
+            "Have you tried running it with elevated privileges?",
+            "Let's schedule a practice session to work on this together."
+        ];
+        
+        const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+        const responseMessage = document.createElement('div');
+        responseMessage.className = 'message';
+        responseMessage.innerHTML = `
+            <div class="message-avatar">
+                <i class="fas fa-user-graduate"></i>
+            </div>
+            <div class="message-content">
+                <div class="message-header">
+                    <span class="username">StudyBuddy</span>
+                    <span class="timestamp">just now</span>
+                </div>
+                <div class="message-text">${randomResponse}</div>
+            </div>
+        `;
+        
+        messagesContainer.appendChild(responseMessage);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }, 1000 + Math.random() * 2000);
+}
+
+function createGroup() {
+    const groupName = prompt("Enter the name for your new study group:");
+    if (groupName) {
+        alert(`Creating group "${groupName}"... You'll be notified when it's ready!`);
+        
+        if (window.showAchievement) {
+            window.showAchievement('Group Created!', `You started "${groupName}"`, '🎉');
+        }
+    }
+}
+
+// Auto-scroll chat messages
+document.addEventListener('DOMContentLoaded', function() {
+    const chatMessages = document.getElementById('chat-messages');
+    if (chatMessages) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+    
+    // Enter key to send message
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+        chatInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    }
+});
+</script>
+{% endblock %}
+{% endblock %}

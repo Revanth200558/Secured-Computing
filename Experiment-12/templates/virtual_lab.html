@@ -1,0 +1,805 @@
+{% extends "base.html" %}
+
+{% block title %}Virtual Lab - CyberGuard Lab{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="text-center mb-4">
+                <h1 class="display-5 fw-bold text-primary">
+                    <i class="fas fa-cube me-3 animate-float"></i>
+                    3D Virtual Security Lab
+                </h1>
+                <p class="lead">Explore cybersecurity tools in an immersive 3D environment</p>
+            </div>
+
+            <!-- Lab Environment -->
+            <div class="row">
+                <div class="col-lg-9">
+                    <div class="virtual-lab-container">
+                        <div class="lab-header">
+                            <div class="lab-controls">
+                                <button class="btn btn-sm btn-success" id="start-lab">
+                                    <i class="fas fa-power-off me-1"></i>Start Lab
+                                </button>
+                                <button class="btn btn-sm btn-warning" id="reset-lab">
+                                    <i class="fas fa-redo me-1"></i>Reset
+                                </button>
+                                <button class="btn btn-sm btn-info" id="fullscreen-lab">
+                                    <i class="fas fa-expand me-1"></i>Fullscreen
+                                </button>
+                            </div>
+                            <div class="lab-status">
+                                <span class="status-indicator online"></span>
+                                Virtual Lab Environment
+                            </div>
+                        </div>
+                        
+                        <!-- 3D Lab View -->
+                        <div class="lab-viewport" id="lab-viewport">
+                            <div class="lab-scene">
+                                <!-- Computer Workstation -->
+                                <div class="workstation" data-tool="computer">
+                                    <div class="computer-monitor">
+                                        <div class="screen-content">
+                                            <div class="terminal-window">
+                                                <div class="window-header">Terminal</div>
+                                                <div class="terminal-content">
+                                                    <div class="terminal-line">$ rkhunter --check</div>
+                                                    <div class="terminal-line scanning">Scanning system...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="computer-base"></div>
+                                    <div class="tool-label">Linux Workstation</div>
+                                </div>
+
+                                <!-- Windows Workstation -->
+                                <div class="workstation windows-station" data-tool="windows">
+                                    <div class="computer-monitor">
+                                        <div class="screen-content windows-screen">
+                                            <div class="gmer-window">
+                                                <div class="window-header">GMER Scanner</div>
+                                                <div class="gmer-content">
+                                                    <div class="scan-progress">
+                                                        <div class="progress-bar"></div>
+                                                        <span>Scanning Registry...</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="computer-base"></div>
+                                    <div class="tool-label">Windows Workstation</div>
+                                </div>
+
+                                <!-- Network Equipment -->
+                                <div class="network-rack" data-tool="network">
+                                    <div class="server-unit">
+                                        <div class="led-indicators">
+                                            <span class="led green"></span>
+                                            <span class="led green"></span>
+                                            <span class="led red blink"></span>
+                                        </div>
+                                        <div class="server-label">Security Server</div>
+                                    </div>
+                                    <div class="tool-label">Network Monitor</div>
+                                </div>
+
+                                <!-- Security Camera -->
+                                <div class="security-camera" data-tool="monitoring">
+                                    <div class="camera-head">
+                                        <div class="lens"></div>
+                                        <div class="status-light active"></div>
+                                    </div>
+                                    <div class="camera-mount"></div>
+                                    <div class="tool-label">Security Monitoring</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <!-- Control Panel -->
+                    <div class="control-panel">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-sliders-h me-2"></i>
+                                    Lab Controls
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="tool-selector">
+                                    <h6>Select Tool:</h6>
+                                    <div class="tool-buttons">
+                                        <button class="btn btn-outline-primary btn-sm tool-btn active" data-tool="computer">
+                                            <i class="fab fa-linux me-1"></i>rkhunter
+                                        </button>
+                                        <button class="btn btn-outline-info btn-sm tool-btn" data-tool="windows">
+                                            <i class="fab fa-windows me-1"></i>GMER
+                                        </button>
+                                        <button class="btn btn-outline-success btn-sm tool-btn" data-tool="network">
+                                            <i class="fas fa-network-wired me-1"></i>Network
+                                        </button>
+                                        <button class="btn btn-outline-warning btn-sm tool-btn" data-tool="monitoring">
+                                            <i class="fas fa-eye me-1"></i>Monitor
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="tool-details mt-3" id="tool-details">
+                                    <h6>Linux Workstation</h6>
+                                    <p class="small">Run rkhunter to scan for rootkits and malware on Linux systems.</p>
+                                    <div class="tool-actions">
+                                        <button class="btn btn-primary btn-sm" onclick="runScan('rkhunter')">
+                                            <i class="fas fa-play me-1"></i>Run Scan
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm" onclick="viewLogs('rkhunter')">
+                                            <i class="fas fa-file-alt me-1"></i>View Logs
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Scan Results -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-chart-line me-2"></i>
+                                    Scan Results
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div id="scan-results">
+                                    <div class="result-item">
+                                        <div class="result-icon">
+                                            <i class="fas fa-check-circle text-success"></i>
+                                        </div>
+                                        <div class="result-text">
+                                            <strong>System Files:</strong> Clean
+                                        </div>
+                                    </div>
+                                    <div class="result-item">
+                                        <div class="result-icon">
+                                            <i class="fas fa-exclamation-triangle text-warning"></i>
+                                        </div>
+                                        <div class="result-text">
+                                            <strong>Network Ports:</strong> 1 suspicious
+                                        </div>
+                                    </div>
+                                    <div class="result-item">
+                                        <div class="result-icon">
+                                            <i class="fas fa-times-circle text-danger"></i>
+                                        </div>
+                                        <div class="result-text">
+                                            <strong>Processes:</strong> 2 hidden found
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Virtual Assistant -->
+                        <div class="card mt-3">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">
+                                    <i class="fas fa-robot me-2"></i>
+                                    Lab Assistant
+                                </h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="assistant-avatar">
+                                    <i class="fas fa-user-robot animate-float"></i>
+                                </div>
+                                <div class="assistant-message">
+                                    <p class="small">"Hello! I'm here to help you navigate the virtual lab. Click on any workstation to get started!"</p>
+                                </div>
+                                <button class="btn btn-outline-info btn-sm" onclick="askAssistant()">
+                                    <i class="fas fa-question me-1"></i>Ask Question
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.virtual-lab-container {
+    background: linear-gradient(135deg, #2c3e50, #34495e);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    min-height: 600px;
+}
+
+.lab-header {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+}
+
+.lab-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.lab-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    font-weight: 500;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #28a745;
+    animation: pulse 2s infinite;
+}
+
+.status-indicator.online {
+    background: #28a745;
+}
+
+.lab-viewport {
+    padding: 40px;
+    min-height: 500px;
+    perspective: 1000px;
+}
+
+.lab-scene {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    transform-style: preserve-3d;
+}
+
+.workstation {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform-origin: center bottom;
+}
+
+.workstation:hover {
+    transform: rotateY(5deg) scale(1.05);
+}
+
+.computer-monitor {
+    width: 120px;
+    height: 80px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 8px;
+    border: 3px solid #1a252f;
+    margin: 0 auto 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-content {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+.terminal-window {
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.window-header {
+    background: #3c3c3c;
+    color: #fff;
+    padding: 2px 6px;
+    font-size: 8px;
+    text-align: center;
+}
+
+.terminal-content {
+    padding: 4px;
+    font-family: monospace;
+    font-size: 6px;
+    color: #00ff00;
+    line-height: 1.2;
+}
+
+.terminal-line.scanning {
+    animation: blink 1s infinite;
+}
+
+.windows-screen {
+    background: #0078d4;
+}
+
+.gmer-window {
+    width: 100%;
+    height: 100%;
+    background: #f0f0f0;
+    border-radius: 4px;
+}
+
+.gmer-content {
+    padding: 4px;
+    text-align: center;
+}
+
+.scan-progress {
+    margin-top: 8px;
+}
+
+.progress-bar {
+    width: 60%;
+    height: 3px;
+    background: #0078d4;
+    border-radius: 2px;
+    margin: 0 auto 4px;
+    animation: progress 2s infinite;
+}
+
+.gmer-content span {
+    font-size: 6px;
+    color: #333;
+}
+
+.computer-base {
+    width: 60px;
+    height: 15px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.windows-station {
+    transform: translateX(20px);
+}
+
+.network-rack {
+    width: 80px;
+    height: 100px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 8px;
+    margin: 0 auto;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.network-rack:hover {
+    transform: rotateX(5deg) scale(1.05);
+}
+
+.server-unit {
+    width: 70px;
+    height: 20px;
+    background: #1a252f;
+    margin: 10px auto;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+}
+
+.led-indicators {
+    display: flex;
+    gap: 3px;
+}
+
+.led {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #28a745;
+}
+
+.led.red {
+    background: #dc3545;
+}
+
+.led.blink {
+    animation: blink 1s infinite;
+}
+
+.server-label {
+    font-size: 6px;
+    color: #fff;
+}
+
+.security-camera {
+    width: 60px;
+    height: 80px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.security-camera:hover {
+    transform: rotateY(-10deg) scale(1.05);
+}
+
+.camera-head {
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 15px;
+    margin: 0 auto 10px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lens {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle, #000, #333);
+    border-radius: 50%;
+    border: 2px solid #1a252f;
+}
+
+.status-light {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #dc3545;
+}
+
+.status-light.active {
+    background: #28a745;
+    animation: pulse 2s infinite;
+}
+
+.camera-mount {
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(145deg, #2c3e50, #34495e);
+    border-radius: 4px;
+    margin: 0 auto;
+}
+
+.tool-label {
+    text-align: center;
+    color: #ecf0f1;
+    font-size: 12px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.tool-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tool-btn {
+    text-align: left;
+    transition: all 0.3s ease;
+}
+
+.tool-btn.active {
+    background-color: var(--bs-primary);
+    color: white;
+}
+
+.tool-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.result-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.result-item:last-child {
+    border-bottom: none;
+}
+
+.result-text {
+    font-size: 0.9rem;
+}
+
+.assistant-avatar {
+    text-align: center;
+    font-size: 2rem;
+    color: #17a2b8;
+    margin-bottom: 10px;
+}
+
+.assistant-message {
+    background: #f8f9fa;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+@keyframes progress {
+    0% { width: 20%; }
+    50% { width: 80%; }
+    100% { width: 20%; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+</style>
+
+{% block extra_scripts %}
+<script>
+// Virtual Lab JavaScript
+class VirtualLab {
+    constructor() {
+        this.currentTool = 'computer';
+        this.isRunning = false;
+        this.init();
+    }
+    
+    init() {
+        this.bindEvents();
+        this.updateToolDetails();
+    }
+    
+    bindEvents() {
+        // Tool selection
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                this.currentTool = e.target.dataset.tool;
+                this.updateToolDetails();
+                this.highlightWorkstation();
+            });
+        });
+        
+        // Lab controls
+        document.getElementById('start-lab').addEventListener('click', () => this.startLab());
+        document.getElementById('reset-lab').addEventListener('click', () => this.resetLab());
+        document.getElementById('fullscreen-lab').addEventListener('click', () => this.toggleFullscreen());
+        
+        // Workstation clicks
+        document.querySelectorAll('.workstation, .network-rack, .security-camera').forEach(station => {
+            station.addEventListener('click', () => {
+                this.selectTool(station.dataset.tool);
+            });
+        });
+    }
+    
+    startLab() {
+        this.isRunning = true;
+        document.getElementById('start-lab').textContent = 'Stop Lab';
+        document.getElementById('start-lab').className = 'btn btn-sm btn-danger';
+        
+        // Animate workstations
+        document.querySelectorAll('.workstation, .network-rack, .security-camera').forEach((station, index) => {
+            setTimeout(() => {
+                station.style.animation = 'fadeIn 0.5s ease';
+            }, index * 200);
+        });
+        
+        this.updateAssistantMessage("Lab is now online! All systems are ready for security analysis.");
+    }
+    
+    resetLab() {
+        this.isRunning = false;
+        document.getElementById('start-lab').textContent = 'Start Lab';
+        document.getElementById('start-lab').className = 'btn btn-sm btn-success';
+        
+        // Reset animations
+        document.querySelectorAll('.workstation, .network-rack, .security-camera').forEach(station => {
+            station.style.animation = '';
+        });
+        
+        this.updateAssistantMessage("Lab has been reset. Ready to start fresh!");
+    }
+    
+    selectTool(toolType) {
+        if (!this.isRunning) {
+            this.updateAssistantMessage("Please start the lab first before selecting tools.");
+            return;
+        }
+        
+        this.currentTool = toolType;
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.tool === toolType);
+        });
+        
+        this.updateToolDetails();
+        this.highlightWorkstation();
+    }
+    
+    updateToolDetails() {
+        const details = {
+            computer: {
+                title: 'Linux Workstation',
+                description: 'Run rkhunter to scan for rootkits and malware on Linux systems.',
+                actions: [
+                    { name: 'Run Scan', action: 'runScan', param: 'rkhunter' },
+                    { name: 'View Logs', action: 'viewLogs', param: 'rkhunter' }
+                ]
+            },
+            windows: {
+                title: 'Windows Workstation',
+                description: 'Use GMER to detect rootkits and hidden processes on Windows.',
+                actions: [
+                    { name: 'Start GMER', action: 'runScan', param: 'gmer' },
+                    { name: 'Generate Report', action: 'viewLogs', param: 'gmer' }
+                ]
+            },
+            network: {
+                title: 'Network Monitor',
+                description: 'Monitor network traffic and detect suspicious connections.',
+                actions: [
+                    { name: 'Monitor Traffic', action: 'runScan', param: 'network' },
+                    { name: 'View Connections', action: 'viewLogs', param: 'network' }
+                ]
+            },
+            monitoring: {
+                title: 'Security Monitoring',
+                description: 'Real-time system monitoring and alert management.',
+                actions: [
+                    { name: 'Start Monitoring', action: 'runScan', param: 'monitor' },
+                    { name: 'View Alerts', action: 'viewLogs', param: 'monitor' }
+                ]
+            }
+        };
+        
+        const tool = details[this.currentTool];
+        const detailsDiv = document.getElementById('tool-details');
+        
+        detailsDiv.innerHTML = `
+            <h6>${tool.title}</h6>
+            <p class="small">${tool.description}</p>
+            <div class="tool-actions">
+                ${tool.actions.map(action => `
+                    <button class="btn btn-primary btn-sm" onclick="lab.${action.action}('${action.param}')">
+                        <i class="fas fa-play me-1"></i>${action.name}
+                    </button>
+                `).join('')}
+            </div>
+        `;
+    }
+    
+    highlightWorkstation() {
+        // Remove existing highlights
+        document.querySelectorAll('.workstation, .network-rack, .security-camera').forEach(station => {
+            station.style.boxShadow = '';
+        });
+        
+        // Highlight current tool
+        const station = document.querySelector(`[data-tool="${this.currentTool}"]`);
+        if (station) {
+            station.style.boxShadow = '0 0 20px rgba(0, 123, 255, 0.6)';
+        }
+    }
+    
+    runScan(toolType) {
+        if (!this.isRunning) {
+            this.updateAssistantMessage("Please start the lab first!");
+            return;
+        }
+        
+        this.updateAssistantMessage(`Starting ${toolType} scan... Please wait.`);
+        
+        // Simulate scan progress
+        setTimeout(() => {
+            this.updateScanResults(toolType);
+            this.updateAssistantMessage(`${toolType} scan completed! Check the results panel.`);
+        }, 2000);
+    }
+    
+    viewLogs(toolType) {
+        this.updateAssistantMessage(`Opening ${toolType} logs in new window...`);
+        // In a real app, this would open a detailed log viewer
+    }
+    
+    updateScanResults(toolType) {
+        const results = {
+            rkhunter: [
+                { icon: 'fas fa-check-circle text-success', text: '<strong>System Files:</strong> Clean' },
+                { icon: 'fas fa-exclamation-triangle text-warning', text: '<strong>Network Ports:</strong> 1 suspicious' },
+                { icon: 'fas fa-times-circle text-danger', text: '<strong>Processes:</strong> 2 hidden found' }
+            ],
+            gmer: [
+                { icon: 'fas fa-check-circle text-success', text: '<strong>Registry:</strong> Clean' },
+                { icon: 'fas fa-times-circle text-danger', text: '<strong>Hooks:</strong> 3 malicious found' },
+                { icon: 'fas fa-exclamation-triangle text-warning', text: '<strong>Services:</strong> 1 suspicious' }
+            ],
+            network: [
+                { icon: 'fas fa-check-circle text-success', text: '<strong>Traffic:</strong> Normal' },
+                { icon: 'fas fa-times-circle text-danger', text: '<strong>Connections:</strong> 1 backdoor' },
+                { icon: 'fas fa-exclamation-triangle text-warning', text: '<strong>Bandwidth:</strong> Unusual usage' }
+            ],
+            monitor: [
+                { icon: 'fas fa-check-circle text-success', text: '<strong>CPU:</strong> Normal' },
+                { icon: 'fas fa-exclamation-triangle text-warning', text: '<strong>Memory:</strong> High usage' },
+                { icon: 'fas fa-times-circle text-danger', text: '<strong>Disk:</strong> Unauthorized access' }
+            ]
+        };
+        
+        const resultsDiv = document.getElementById('scan-results');
+        const toolResults = results[toolType] || results.rkhunter;
+        
+        resultsDiv.innerHTML = toolResults.map(result => `
+            <div class="result-item">
+                <div class="result-icon">
+                    <i class="${result.icon}"></i>
+                </div>
+                <div class="result-text">
+                    ${result.text}
+                </div>
+            </div>
+        `).join('');
+    }
+    
+    updateAssistantMessage(message) {
+        const messageDiv = document.querySelector('.assistant-message p');
+        messageDiv.textContent = `"${message}"`;
+        
+        // Animate message
+        messageDiv.style.animation = 'fadeIn 0.5s ease';
+    }
+    
+    toggleFullscreen() {
+        const container = document.querySelector('.virtual-lab-container');
+        if (document.fullscreenElement) {
+            document.exitFullscreen();
+        } else {
+            container.requestFullscreen();
+        }
+    }
+}
+
+// Global lab instance
+let lab;
+
+document.addEventListener('DOMContentLoaded', function() {
+    lab = new VirtualLab();
+});
+
+function askAssistant() {
+    const questions = [
+        "Click on any workstation to start analyzing it with security tools.",
+        "Use the tool selector to switch between different security applications.",
+        "The scan results will show potential threats found on the selected system.",
+        "Try the network monitor to see suspicious connections and traffic.",
+        "Each tool provides different insights into system security."
+    ];
+    
+    const randomQuestion = questions[Math.floor(Math.random() * questions.length)];
+    lab.updateAssistantMessage(randomQuestion);
+}
+</script>
+{% endblock %}
+{% endblock %}
